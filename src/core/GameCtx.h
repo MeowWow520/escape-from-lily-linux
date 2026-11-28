@@ -1,4 +1,5 @@
 // Created by MeowWow520 on 2026-11-27
+
 #pragma once
 #ifndef GAMECTX_H
 #define GAMECTX_H
@@ -11,6 +12,7 @@
 
 struct GameWindowCtx {
     bool isRunning{false};
+    float FPS{60.0f};
     const char* title{"thereisnotitle"};
     float deltatime{0};
     Uint64 lastFrameTime{0};
@@ -39,6 +41,9 @@ public:
 
     int Initialize();
     int Destroy();
+
+    void BeginFrame();
+    void EndFrame();
 
 private:
     GameContext m_GameContext{};

@@ -1,4 +1,4 @@
-// Created by meowwow520 on 2026-11-25      
+// Created by MeowWow520 on 2026-11-25      
 
 #pragma once
 #ifndef GAMEMANAGER_H

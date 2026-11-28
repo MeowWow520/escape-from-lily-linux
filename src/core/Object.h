@@ -1,4 +1,5 @@
 // Created by MeowWow520 on 2026-11-26
+
 #pragma once
 #ifndef OBJECT_H
 #define OBJECT_H

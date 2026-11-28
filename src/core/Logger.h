@@ -8,11 +8,11 @@
 
 
 
-#define Logger(lvl, flags, msg) \
-    if (flags) {                \
-        spdlog::error(msg);     \
-        return -1; }            \
-    spdlog::log(lvl, msg);      \
+#define LOGGER(lvl, flags, msg) \
+    if (flags) {\
+        spdlog::error("{} failed: {}", msg, SDL_GetError());\
+        return -1; }\
+    spdlog::log(lvl, "{} Called Successful", msg);\
 
 
 #endif // LOGGER_H
