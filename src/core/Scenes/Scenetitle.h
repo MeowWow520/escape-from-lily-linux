@@ -5,6 +5,9 @@
 #define SCENETITLE_H
 
 #include "Scene.h"
+#include <glm/detail/qualifier.hpp>
+#include <spdlog/spdlog.h>
+#include "../Entities/Text.h"
 
 
 
@@ -20,5 +23,6 @@ public:
     int Destroy() override;
 protected:
 private:
+    Text* txt{};
 };
 #endif // SCENETITLE_H

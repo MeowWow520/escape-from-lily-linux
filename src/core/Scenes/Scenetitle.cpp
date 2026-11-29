@@ -1,9 +1,7 @@
 // Created by MeowWow520 on 2026-11-29
 
 #include "Scenetitle.h"
-#include "Scene.h"
-#include <glm/detail/qualifier.hpp>
-#include <spdlog/spdlog.h>
+
 
 
 int Scenetitle::Initialize() {
@@ -22,6 +20,9 @@ int Scenetitle::Initialize() {
         GetScenePrama().worldSize.x,
         GetScenePrama().worldSize.y
     );
+    txt = new Text();
+    txt->AttachGameContext(Context());
+    txt->Initialize();
     return 0;
 };
 
@@ -31,14 +32,16 @@ int Scenetitle::HandleEvents(SDL_Event& event) {
 };
 
 int Scenetitle::Update() {
+    txt->Update();
     return 0;
 };
 
 int Scenetitle::Render() {
+    txt->Render();
     return 0;
 };
 
 int Scenetitle::Destroy() {
-    
+    txt->Destroy();
     return 0;
 }

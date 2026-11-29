@@ -3,6 +3,7 @@
 #include "GameManager.h"
 #include "Logger.h"
 #include "Scenes/Scenetitle.h"
+#include <SDL3_ttf/SDL_ttf.h>
 #include <spdlog/common.h>
 #include <spdlog/spdlog.h>
 
@@ -20,15 +21,17 @@ int GameManager::Initialize() {
         (m_GameCtx.Initialize() != 0),
         "GameManager.m_GameCtx.IniInitialize()"
     );
-
+    LOGGER(spdlog::level::info, !TTF_Init(), "TTF_Init()");
+    
+    AttachGameContext(m_GameCtx.GetGameContext());
     m_CurrrentScene = new Scenetitle();
+    m_CurrrentScene->AttachGameContext(m_GameCtx.GetGameContext());
     LOGGER(
         spdlog::level::info,
         !(m_CurrrentScene->Initialize() == 0),
         "m_CurrrentScene.Initialize()"
     );
     spdlog::info("m_CurrrentScene is {} now", m_CurrrentScene->GetScenePrama().sceneName);
-    AttachGameContext(m_GameCtx.GetGameContext());
     return 0;
 }
 
@@ -56,6 +59,7 @@ int GameManager::HandleEvents(SDL_Event& event) {
 }
 
 int GameManager::Update() {
+    m_CurrrentScene->Update();
     return 0;
 }
 int GameManager::Render() {
@@ -64,8 +68,9 @@ int GameManager::Render() {
         spdlog::warn("GameManager.m_GameCtx.windowCtx.renderer is a nullptr!");
         return -1;
     }
-    SDL_SetRenderDrawColor(renderer, 0xFF, 0x00, 0x54, 0xFF);
     SDL_RenderClear(renderer);
+    SDL_SetRenderDrawColor(renderer, 0xff, 0xc8, 0xdd, 0xff);
+    m_CurrrentScene->Render();
     SDL_RenderPresent(renderer);
     return 0;
 }
@@ -75,7 +80,7 @@ int GameManager::Destroy() {
         m_GameCtx.Destroy(),
         "GameManager.m_GameCtx.Destroy()"
     );
-
+    m_CurrrentScene->Destroy();
     SDL_Quit();
     return 0;
 }

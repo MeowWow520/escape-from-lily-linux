@@ -5,6 +5,7 @@
 #define GAMECTX_H
 
 #include <SDL3/SDL.h>
+#include <SDL3_ttf/SDL_ttf.h>
 #include <glm/glm.hpp>
 #include <glm/fwd.hpp>
 
@@ -22,6 +23,7 @@ struct GameWindowCtx {
     SDL_Renderer* renderer{nullptr};
 };
 struct GameManagerCtx {
+    TTF_TextEngine* ttfTextEngine;
     // some other ctx shared between game classes
 }; 
 struct GameContext {

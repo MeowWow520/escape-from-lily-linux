@@ -3,6 +3,7 @@
 #include "GameCtx.h"
 #include "Logger.h"
 
+#include <SDL3_ttf/SDL_ttf.h>
 #include <algorithm>
 #include <spdlog/common.h>
 #include <spdlog/spdlog.h>
@@ -35,10 +36,19 @@ int GameCtx::Initialize() {
         w.window = nullptr;
         return -1;
     }
-
     
+    m_GameContext.managerCtx.ttfTextEngine = TTF_CreateRendererTextEngine(w.renderer);
+    auto& ttf = m_GameContext.managerCtx.ttfTextEngine;
     LOGGER(spdlog::level::info,
-        !SDL_SetRenderLogicalPresentation(w.renderer, 800, 600, SDL_LOGICAL_PRESENTATION_LETTERBOX),
+        ttf == nullptr,
+        "TTF_CreateRendererTextEngine()"
+    );
+
+    LOGGER(spdlog::level::info,
+        !SDL_SetRenderLogicalPresentation(
+            w.renderer, 800, 600,
+            SDL_LOGICAL_PRESENTATION_LETTERBOX
+        ),
         "SDL_SetRenderLogicalPresentation()"
     );
     
@@ -49,9 +59,14 @@ int GameCtx::Initialize() {
 
 int GameCtx::Destroy() {
     auto& w = m_GameContext.windowCtx;
+    auto& ttf = m_GameContext.managerCtx.ttfTextEngine;
     w.isRunning = false;
     if (w.renderer) { SDL_DestroyRenderer(w.renderer); w.renderer = nullptr; }
+    spdlog::info("Destoryed GameCtx.windowCtx.renderer");
     if (w.window)   { SDL_DestroyWindow(w.window);     w.window = nullptr; }
+    spdlog::info("Destoryed GameCtx.windowCtx.window");
+    if (ttf)        { TTF_DestroyRendererTextEngine(ttf); };
+    spdlog::info("Destoryed GameCtx.managerCtx.ttfTextEngine");
     return 0;
 }
 
