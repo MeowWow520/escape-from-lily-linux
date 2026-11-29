@@ -29,3 +29,6 @@ cmake_install.cmake
 
 .DS_Store
 Thumbs.db
+
+
+assets/

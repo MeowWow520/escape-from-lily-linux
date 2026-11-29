@@ -1,6 +1,7 @@
 // Created by MeowWow520 on 2026-11-25      
 
 #pragma once
+#include "Scenes/Scene.h"
 #ifndef GAMEMANAGER_H
 #define GAMEMANAGER_H
 
@@ -25,6 +26,7 @@ public:
 protected:
 
 private:
+    Scene* m_CurrrentScene{};
     GameCtx m_GameCtx;
 };
 

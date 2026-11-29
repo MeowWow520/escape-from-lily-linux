@@ -1,12 +1,11 @@
 // Created by MeowWow520 on 2026-11-28
 
 #pragma once
-#include <glm/ext/vector_float2.hpp>
-#include <spdlog/spdlog.h>
-#include <string>
 #ifndef SCENE_H
 #define SCENE_H
 
+#include <spdlog/spdlog.h>
+#include <string>
 #include <variant>
 #include "../Object.h"
 
@@ -22,13 +21,12 @@
         break;                                                         \
     }
 
-namespace ScenePrama_enum {
-    enum Prama : int {
-        worldSize = 0,
-        worldScale,
-        sceneName
-    };
+enum class ScPrama : int {
+    worldSize = 0,
+    worldScale,
+    sceneName
 };
+
 
 struct ScenePrama {
     glm::vec2 worldSize{0,0};
@@ -41,15 +39,14 @@ using ScPramaValue = std::variant<
         float,
         std::string
 >;
-using ScPrama = ScenePrama_enum::Prama;
 
 
-class Scene : Object {
+
+class Scene : public Object {
 public:
     Scene() = default;
     ~Scene() = default;
 
-protected:
     int SetScenePrama(ScPrama prama, ScPramaValue value) {
         switch (prama) {
             EFL_SET_SCENE_PRAMMA(worldScale, glm::vec2);
@@ -63,6 +60,8 @@ protected:
     ScenePrama& GetScenePrama() {
         return m_pScenePrama;
     };
+
+protected:
 private:
     ScenePrama m_pScenePrama;
 };

@@ -2,6 +2,7 @@
 
 #include "GameManager.h"
 #include "Logger.h"
+#include "Scenes/Scenetitle.h"
 #include <spdlog/common.h>
 #include <spdlog/spdlog.h>
 
@@ -20,6 +21,13 @@ int GameManager::Initialize() {
         "GameManager.m_GameCtx.IniInitialize()"
     );
 
+    m_CurrrentScene = new Scenetitle();
+    LOGGER(
+        spdlog::level::info,
+        !(m_CurrrentScene->Initialize() == 0),
+        "m_CurrrentScene.Initialize()"
+    );
+    spdlog::info("m_CurrrentScene is {} now", m_CurrrentScene->GetScenePrama().sceneName);
     AttachGameContext(m_GameCtx.GetGameContext());
     return 0;
 }

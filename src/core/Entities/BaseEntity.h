@@ -8,6 +8,7 @@
 #include <cmath>
 #include <glm/glm.hpp>
 #include <SDL3/SDL.h>
+#include "../Object.h"
 
 
 
@@ -15,9 +16,9 @@ struct RenderPrama {
     bool IsTextureDirty{false};
     bool IsVisible{false};
     bool IsMirror{false};
-    float Rotation{0.0f}; // Define in 360
-    // Hitbox .xy = box center, .wh = box wigth and height
-    SDL_FRect Hitbox{0.0f,0.0f,0.0f,0.0f};
+    glm::vec3 Rotation{0.0f,0.0f,0.0f}; // Define in 360
+    // Hitbox .xy = box wigth and height, center is point(0, 0)
+    glm::vec2 Hitbox{0.0f,0.0f};
     glm::vec2 OriginalSize{0.0f,0.0f};
     // Scale .xy = scale center, .wh = scale level in diff
     glm::vec4 Scale{1.0f,1.0f,0.5f,0.5f};
@@ -40,7 +41,7 @@ struct EntityPrama {
     EntityGame Games{};
 };
 
-class BaseEntity {
+class BaseEntity : public Object {
 public:
     BaseEntity();
     ~BaseEntity();
