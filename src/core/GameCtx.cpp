@@ -1,12 +1,6 @@
 // Created by MeowWow520 on 2026-11-27
 
 #include "GameCtx.h"
-#include "Logger.h"
-
-#include <SDL3_ttf/SDL_ttf.h>
-#include <algorithm>
-#include <spdlog/common.h>
-#include <spdlog/spdlog.h>
 
 
 

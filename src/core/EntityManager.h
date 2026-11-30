@@ -4,11 +4,7 @@
 #ifndef ENTITYMANAGER_H
 #define ENTITYMANAGER_H
 
-#include <concepts>
-#include <memory>
-#include <utility>
-#include <vector>
-
+#include "Logger.h"
 #include "Entities/BaseEntity.h"
 #include "Object.h"
 
@@ -18,8 +14,8 @@ class EntityManager : public Object {
 public:
     template <typename T>
         requires std::derived_from<T, BaseEntity>
-    T* Create(typename T::Params params = {}) {
-        auto entity = std::make_unique<T>(std::move(params));
+    T* Create(typename T::Prama prama = {}) {
+        auto entity = std::make_unique<T>(std::move(prama));
         entity->AttachGameContext(Context());
 
         if (entity->Initialize() != 0) {

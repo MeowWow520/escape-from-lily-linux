@@ -1,11 +1,12 @@
 // Created by MeowWow520 on 2026-11-29
 
 #pragma once
-#include <SDL3_ttf/SDL_ttf.h>
 #ifndef TEXT_H
 #define TEXT_H
 
+#include <SDL3_ttf/SDL_ttf.h>
 #include <string>
+
 #include "BaseEntity.h"
 #include "../Object.h"
 
@@ -31,17 +32,11 @@ struct TextPrama {
     TTF_Text* ttfText{};
 };
 
-struct TextParams {
-    EntityPrama entity{};
-    TextPrama text{};
-};
-
-
 class Text : public BaseEntity {
 public:
-    using Params = TextParams;
+    using Prama = TextPrama;
 
-    explicit Text(TextParams params = {});
+    explicit Text(Prama prama = {});
     ~Text() override = default;
 
     int Initialize() override;

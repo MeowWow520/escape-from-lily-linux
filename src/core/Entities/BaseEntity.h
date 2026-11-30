@@ -1,4 +1,4 @@
-// Created by meowwow520 on 2026-11-25       
+// Created by MeowWow520 on 2026-11-25
 
 #pragma once
 #ifndef BASEENTITY_H
@@ -39,8 +39,8 @@ struct EntityGame {
 };
 
 struct EntityPrama {
-    RenderPrama Renders{};
-    EntityGame Games{};
+    RenderPrama renders{};
+    EntityGame games{};
 };
 
 struct LiftTime {
@@ -51,7 +51,7 @@ struct LiftTime {
 
 class BaseEntity : public Object {
 public:
-    explicit BaseEntity(EntityPrama params = {});
+    BaseEntity() = default;
     ~BaseEntity() override = default;
 
     int MarkAsBeDestory() {
@@ -70,7 +70,6 @@ public:
     };
 private:
     std::string m_strClassName{"BaseEntity"};
-    EntityPrama m_pEntityPrama{};
     LiftTime m_pLiftTime{};
 };
 #endif // BASEENTITY_H

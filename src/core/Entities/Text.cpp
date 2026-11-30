@@ -4,9 +4,8 @@
 
 
 
-Text::Text(TextParams params)
-    : BaseEntity(std::move(params.entity)),
-      m_pTextPrama(std::move(params.text)) {
+Text::Text(Prama prama)
+    : m_pTextPrama(std::move(prama)) {
 }
 
 int Text::Initialize() {

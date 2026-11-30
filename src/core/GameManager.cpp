@@ -1,11 +1,6 @@
 // Created by MeowWow520 on 2026-11-26
 
 #include "GameManager.h"
-#include "Logger.h"
-#include "Scenes/Scenetitle.h"
-#include <SDL3_ttf/SDL_ttf.h>
-#include <spdlog/common.h>
-#include <spdlog/spdlog.h>
 
 
 

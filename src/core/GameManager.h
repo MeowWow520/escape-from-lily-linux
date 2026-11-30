@@ -1,12 +1,17 @@
 // Created by MeowWow520 on 2026-11-25      
 
 #pragma once
-#include "Scenes/Scene.h"
 #ifndef GAMEMANAGER_H
 #define GAMEMANAGER_H
 
+#include <spdlog/common.h>
 #include <spdlog/spdlog.h>
+#include <SDL3_ttf/SDL_ttf.h>
+
+#include "Logger.h"
+#include "Scenes/Scenetitle.h"
 #include "Object.h"
+#include "Scenes/Scene.h"
 
 
 

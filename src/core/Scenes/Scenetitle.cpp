@@ -7,13 +7,13 @@
 int Scenetitle::Initialize() {
     SetScenePrama(ScPrama::sceneName, "Scenetitle");
     SetScenePrama(ScPrama::worldScale, glm::vec2(3,3));
+    SetScenePrama(ScPrama::worldSize, glm::vec2(3840,2560));
     spdlog::info(
         "{} worldScale be set as ({}, {})",
         GetScenePrama().sceneName,
         GetScenePrama().worldScale.x,
         GetScenePrama().worldScale.y
     );
-    SetScenePrama(ScPrama::worldSize, glm::vec2(3840,2560));
     spdlog::info(
         "{} worldSize be set as ({}, {})",
         GetScenePrama().sceneName,
@@ -22,18 +22,20 @@ int Scenetitle::Initialize() {
     );
 
     m_EntityManager.AttachGameContext(Context());
-    if (m_EntityManager.Initialize() != 0) {
-        return -1;
-    }
 
-    if (m_EntityManager.Create<Text>({
-            .text = {
-                .text = "Hello EntityManager!",
-                .displayTime = 100.0f
-            }
-        }) == nullptr) {
-        return -1;
-    }
+    LOGGER(spdlog::level::info, 
+        (m_EntityManager.Initialize() != 0),
+        "m_EntityManager.Initialize()"
+    );
+
+    Text::Prama prama = {
+        .text = "Hello EntityManager!",
+        .displayTime = 100.0f
+    };
+    LOGGER(spdlog::level::info,
+        (m_EntityManager.Create<Text>(prama) == nullptr),
+        "m_EntityManager.Create<Text>"
+    );
     return 0;
 };
 

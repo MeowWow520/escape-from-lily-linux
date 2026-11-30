@@ -2,7 +2,6 @@
 
 #include "EntityManager.h"
 
-#include <spdlog/spdlog.h>
 
 int EntityManager::Initialize() {
     return 0;

@@ -9,6 +9,8 @@
 #include <glm/glm.hpp>
 #include <glm/fwd.hpp>
 
+#include "Logger.h"
+
 
 
 struct GameWindowCtx {

@@ -4,8 +4,10 @@
 #ifndef SCENETITLE_H
 #define SCENETITLE_H
 
-#include <spdlog/spdlog.h>
 #include <glm/detail/qualifier.hpp>
+#include <spdlog/common.h>
+
+#include "../Logger.h"
 #include "Scene.h"
 #include "../Entities/Text.h"
 #include "../EntityManager.h"
