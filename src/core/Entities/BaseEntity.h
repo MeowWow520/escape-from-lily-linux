@@ -4,10 +4,12 @@
 #ifndef BASEENTITY_H
 #define BASEENTITY_H
 
-#include <string>
 #include <cmath>
-#include <glm/glm.hpp>
+#include <string>
+#include <utility>
+#include <cinttypes>
 #include <SDL3/SDL.h>
+#include <glm/glm.hpp>
 #include "../Object.h"
 
 
@@ -34,7 +36,6 @@ struct EntityGame {
     glm::vec2 direction{0.0f,0.0f};
     glm::vec4 position{0.0f,0.0f,0.0f,0.0f};
     std::string name{"thereisnoname"};
-    bool shouldBeDestory{false};
 };
 
 struct EntityPrama {
@@ -42,14 +43,34 @@ struct EntityPrama {
     EntityGame Games{};
 };
 
+struct LiftTime {
+    bool shouldBeDestory{false};
+    bool isPublicEntity{false};
+};
+
+
 class BaseEntity : public Object {
 public:
-    BaseEntity();
-    ~BaseEntity();
-    bool IsDestory() { return m_EntityPrama.Games.shouldBeDestory; };
-    void SetDestory() {  m_EntityPrama.Games.shouldBeDestory = true; };
+    explicit BaseEntity(EntityPrama params = {});
+    ~BaseEntity() override = default;
+
+    int MarkAsBeDestory() {
+        m_pLiftTime.shouldBeDestory = true;
+        return 0;
+    };
+    bool IsThisEntityAlive() const {
+        return !m_pLiftTime.shouldBeDestory;
+    };
+    int MarkAsPublicRes() {
+        m_pLiftTime.isPublicEntity = true;
+        return 0;
+    };
+    bool IsThisEntityPublicRes() const {
+        return m_pLiftTime.isPublicEntity;
+    };
 private:
-    std::string m_strEntityName{"Default Entity Name"};
-    EntityPrama m_EntityPrama{};
+    std::string m_strClassName{"BaseEntity"};
+    EntityPrama m_pEntityPrama{};
+    LiftTime m_pLiftTime{};
 };
 #endif // BASEENTITY_H

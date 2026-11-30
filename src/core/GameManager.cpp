@@ -15,13 +15,13 @@ int GameManager::Initialize() {
         !SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO),
         "SDL_Init()"
     );
+    LOGGER(spdlog::level::info, !TTF_Init(), "TTF_Init()");
 
     LOGGER(
         spdlog::level::info,
         (m_GameCtx.Initialize() != 0),
         "GameManager.m_GameCtx.IniInitialize()"
     );
-    LOGGER(spdlog::level::info, !TTF_Init(), "TTF_Init()");
     
     AttachGameContext(m_GameCtx.GetGameContext());
     m_CurrrentScene = new Scenetitle();
@@ -75,12 +75,13 @@ int GameManager::Render() {
     return 0;
 }
 int GameManager::Destroy() {
-
-    LOGGER(spdlog::level::info,
-        m_GameCtx.Destroy(),
-        "GameManager.m_GameCtx.Destroy()"
-    );
-    m_CurrrentScene->Destroy();
+    if (m_CurrrentScene != nullptr) {
+        m_CurrrentScene->Destroy();
+        delete m_CurrrentScene;
+        m_CurrrentScene = nullptr;
+    }
+    m_GameCtx.Destroy();
+    TTF_Quit();
     SDL_Quit();
     return 0;
 }

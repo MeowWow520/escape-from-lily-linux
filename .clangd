@@ -1,0 +1,8 @@
+CompileFlags:
+  Compiler: clang++
+  Add:
+    - -std=c++20
+    - -Isrc
+    # Clang 21 incorrectly analyzes spdlog 1.15's exception formatting path with fmt 10.
+    # This affects editor analysis only; the Makefile still builds with GCC.
+    - -DSPDLOG_NO_EXCEPTIONS

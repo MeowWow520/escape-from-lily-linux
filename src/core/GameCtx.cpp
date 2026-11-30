@@ -61,12 +61,15 @@ int GameCtx::Destroy() {
     auto& w = m_GameContext.windowCtx;
     auto& ttf = m_GameContext.managerCtx.ttfTextEngine;
     w.isRunning = false;
+    if (ttf)        {
+        TTF_DestroyRendererTextEngine(ttf);
+        ttf = nullptr;
+    }
+    spdlog::info("Destoryed GameCtx.managerCtx.ttfTextEngine");
     if (w.renderer) { SDL_DestroyRenderer(w.renderer); w.renderer = nullptr; }
     spdlog::info("Destoryed GameCtx.windowCtx.renderer");
     if (w.window)   { SDL_DestroyWindow(w.window);     w.window = nullptr; }
     spdlog::info("Destoryed GameCtx.windowCtx.window");
-    if (ttf)        { TTF_DestroyRendererTextEngine(ttf); };
-    spdlog::info("Destoryed GameCtx.managerCtx.ttfTextEngine");
     return 0;
 }
 

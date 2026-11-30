@@ -22,21 +22,27 @@ enum class TextStype : int {
 };
 struct TextPrama {
     std::string text{"thereisnotext"};
-    std::string fontPath{"thereisnopath"};
+    std::string fontPath{"/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"};
     TextStype stype{TextStype::Static};
-    float fontSize{1.0f};
+    float fontSize{50.0f};
     float displayTime{-1.0f};
     bool isOutOfDisplay{false};
     TTF_Font* ttfFont{};
     TTF_Text* ttfText{};
-    RenderPrama renderPrama{};
+};
+
+struct TextParams {
+    EntityPrama entity{};
+    TextPrama text{};
 };
 
 
-class Text : public Object {
+class Text : public BaseEntity {
 public:
-    Text() = default;
-    ~Text() = default;
+    using Params = TextParams;
+
+    explicit Text(TextParams params = {});
+    ~Text() override = default;
 
     int Initialize() override;
     int HandleEvents(SDL_Event& event) override;

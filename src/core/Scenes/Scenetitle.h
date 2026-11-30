@@ -4,10 +4,11 @@
 #ifndef SCENETITLE_H
 #define SCENETITLE_H
 
-#include "Scene.h"
-#include <glm/detail/qualifier.hpp>
 #include <spdlog/spdlog.h>
+#include <glm/detail/qualifier.hpp>
+#include "Scene.h"
 #include "../Entities/Text.h"
+#include "../EntityManager.h"
 
 
 
@@ -22,7 +23,8 @@ public:
     int Update() override;
     int Destroy() override;
 protected:
+
 private:
-    Text* txt{};
+    EntityManager m_EntityManager{};
 };
 #endif // SCENETITLE_H

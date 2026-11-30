@@ -14,34 +14,51 @@ int Scenetitle::Initialize() {
         GetScenePrama().worldScale.y
     );
     SetScenePrama(ScPrama::worldSize, glm::vec2(3840,2560));
-        spdlog::info(
+    spdlog::info(
         "{} worldSize be set as ({}, {})",
         GetScenePrama().sceneName,
         GetScenePrama().worldSize.x,
         GetScenePrama().worldSize.y
     );
-    txt = new Text();
-    txt->AttachGameContext(Context());
-    txt->Initialize();
+
+    m_EntityManager.AttachGameContext(Context());
+    if (m_EntityManager.Initialize() != 0) {
+        return -1;
+    }
+
+    if (m_EntityManager.Create<Text>({
+            .text = {
+                .text = "Hello EntityManager!",
+                .displayTime = 100.0f
+            }
+        }) == nullptr) {
+        return -1;
+    }
     return 0;
 };
 
 int Scenetitle::HandleEvents(SDL_Event& event) {
-    (void)event;
+    for (const auto& entity : m_EntityManager.Entities()) {
+        entity->HandleEvents(event);
+    }
     return 0;
 };
 
 int Scenetitle::Update() {
-    txt->Update();
+    m_EntityManager.Update();
+    for (const auto& entity : m_EntityManager.Entities()) {
+        entity->Update();
+    }
     return 0;
 };
 
 int Scenetitle::Render() {
-    txt->Render();
+    for (const auto& entity : m_EntityManager.Entities()) {
+        entity->Render();
+    }
     return 0;
 };
 
 int Scenetitle::Destroy() {
-    txt->Destroy();
-    return 0;
+    return m_EntityManager.Destroy();
 }
