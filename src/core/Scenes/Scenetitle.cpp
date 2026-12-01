@@ -1,6 +1,7 @@
 // Created by MeowWow520 on 2026-11-29
 
 #include "Scenetitle.h"
+#include <SDL3_ttf/SDL_ttf.h>
 
 
 
@@ -36,6 +37,21 @@ int Scenetitle::Initialize() {
         (m_EntityManager.Create<Text>(prama) == nullptr),
         "m_EntityManager.Create<Text>"
     );
+
+    // TEST
+    TextPrama txp;
+    txp.text = "MeowWow520";
+    txp.displayTime = -1;
+    txp.isOutOfDisplay = false;
+    txp.fontPath = "assets/fonts/Noto_Sans_SC/static/NotoSansSC-Bold.ttf";
+    txp.fontSize = 24;
+    txp.ttfStype = TTF_STYLE_UNDERLINE;
+    txp.entityPrama.renders.SDLColor = SDL_Color(0xff, 0x00, 0x54, 0xff);
+    txp.entityPrama.games.position.x = 0;
+    txp.entityPrama.games.position.y = 0;
+    
+    m_EntityManager.Create<Text>(txp);
+
     return 0;
 };
 

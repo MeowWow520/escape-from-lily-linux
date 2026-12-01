@@ -12,24 +12,17 @@
 
 
 
-enum class TextStype : int {
-    Static = 0,
-    Blod,
-    Colored,
-    Ltalic,
-    Strikethrough,
-    Lined,
-
-};
 struct TextPrama {
     std::string text{"thereisnotext"};
     std::string fontPath{"/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"};
-    TextStype stype{TextStype::Static};
     float fontSize{50.0f};
     float displayTime{-1.0f};
     bool isOutOfDisplay{false};
-    TTF_Font* ttfFont{};
-    TTF_Text* ttfText{};
+    int wrapWinth{0};
+    TTF_Font* ttfFont{nullptr};
+    TTF_Text* ttfText{nullptr};
+    TTF_FontStyleFlags ttfStype{TTF_STYLE_NORMAL};
+    EntityPrama entityPrama{};
 };
 
 class Text : public BaseEntity {
@@ -40,10 +33,11 @@ public:
     ~Text() override = default;
 
     int Initialize() override;
-    int HandleEvents(SDL_Event& event) override;
     int Render() override;
     int Update() override;
     int Destroy() override;
+    bool IsDisplayTimeInf();
+    bool SwitchFontStype();
 
 private:
     TextPrama m_pTextPrama{};
