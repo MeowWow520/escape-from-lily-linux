@@ -4,6 +4,9 @@
 #ifndef GAMEMANAGER_H
 #define GAMEMANAGER_H
 
+#include <iostream>
+#include <iomanip>
+#include <chrono>
 #include <spdlog/common.h>
 #include <spdlog/spdlog.h>
 #include <SDL3_ttf/SDL_ttf.h>
@@ -14,6 +17,13 @@
 #include "Scenes/Scene.h"
 
 
+
+struct LoopDanceCtx {
+    Uint64 lastFrame{0};
+    Uint64 now{0};
+    int danceTime{200};
+    int index{0};
+};
 
 class GameManager : public Object {
 public:
@@ -28,11 +38,14 @@ public:
     int Render() override;
     int Destroy() override;
 
+    std::string GetTimestamp();
+    void LoopDance();
 protected:
 
 private:
     Scene* m_CurrrentScene{};
     GameCtx m_GameCtx;
+    LoopDanceCtx m_LoopCtx;
 };
 
 #endif // GAMEMANAGER_H

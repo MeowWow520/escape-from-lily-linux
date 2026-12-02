@@ -22,14 +22,13 @@ struct TextPrama {
     TTF_Font* ttfFont{nullptr};
     TTF_Text* ttfText{nullptr};
     TTF_FontStyleFlags ttfStype{TTF_STYLE_NORMAL};
-    EntityPrama entityPrama{};
 };
 
 class Text : public BaseEntity {
 public:
     using Prama = TextPrama;
 
-    explicit Text(Prama prama = {});
+    explicit Text(Prama textPrama = {}, EntityPrama entityPrama = {});
     ~Text() override = default;
 
     int Initialize() override;

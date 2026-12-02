@@ -31,11 +31,14 @@ struct RenderPrama {
 };
 
 struct EntityGame {
+    Uint64 entityID{0};
     float health{0.0f};
     float currentSpeed{0.0f};
     glm::vec2 direction{0.0f,0.0f};
     glm::vec4 position{0.0f,0.0f,0.0f,0.0f};
     std::string name{"thereisnoname"};
+    bool shouldBeDestory{false};
+    bool isPublicEntity{false};
 };
 
 struct EntityPrama {
@@ -43,33 +46,55 @@ struct EntityPrama {
     EntityGame games{};
 };
 
-struct LiftTime {
-    bool shouldBeDestory{false};
-    bool isPublicEntity{false};
-};
-
-
 class BaseEntity : public Object {
 public:
-    BaseEntity() = default;
-    ~BaseEntity() override = default;
+    explicit BaseEntity(EntityPrama prama = {})
+        : m_pEntityPrama(std::move(prama)) {}
 
-    int MarkAsBeDestory() {
-        m_pLiftTime.shouldBeDestory = true;
-        return 0;
-    };
-    bool IsThisEntityAlive() const {
-        return !m_pLiftTime.shouldBeDestory;
-    };
-    int MarkAsPublicRes() {
-        m_pLiftTime.isPublicEntity = true;
-        return 0;
-    };
-    bool IsThisEntityPublicRes() const {
-        return m_pLiftTime.isPublicEntity;
-    };
+    ~BaseEntity() override = default;
+    const EntityPrama& GetEntityPrama() const {
+        return m_pEntityPrama;
+    }
+    
 private:
-    std::string m_strClassName{"BaseEntity"};
-    LiftTime m_pLiftTime{};
+    EntityPrama m_pEntityPrama{};
+
+public:
+// funny macros children ~
+#define SETGETTER(Name, Member)                 \
+    const decltype(Member)& Get##Name() const { \
+        return Member;                          \
+    }                                           \
+    void Set##Name(decltype(Member) value) {    \
+        Member = std::move(value);              \
+    }
+
+#define RENDER_SETGETTER(Field) \
+    SETGETTER(EntityPrama_Render_##Field, m_pEntityPrama.renders.Field)
+#define GAME_SETGETTER(Field)   \
+    SETGETTER(EntityPrama_Game_##Field, m_pEntityPrama.games.Field)
+
+    RENDER_SETGETTER(isTextureDirty)
+    RENDER_SETGETTER(isVisible)
+    RENDER_SETGETTER(isMirror)
+    RENDER_SETGETTER(rotation)
+    RENDER_SETGETTER(hitbox)
+    RENDER_SETGETTER(originalSize)
+    RENDER_SETGETTER(scale)
+    RENDER_SETGETTER(SDLColor)
+    RENDER_SETGETTER(SDLBlendMode)
+    RENDER_SETGETTER(texturePath)
+
+    GAME_SETGETTER(health)
+    GAME_SETGETTER(currentSpeed)
+    GAME_SETGETTER(direction)
+    GAME_SETGETTER(position)
+    GAME_SETGETTER(name)
+    GAME_SETGETTER(entityID)
+    GAME_SETGETTER(shouldBeDestory)
+    GAME_SETGETTER(isPublicEntity)
+
+#undef GAME_SETGETTER
+#undef RENDER_SETGETTER
 };
 #endif // BASEENTITY_H

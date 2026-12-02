@@ -7,8 +7,8 @@
 
 
 
-Text::Text(Prama prama)
-    : m_pTextPrama(std::move(prama)) {
+Text::Text(Prama textPrama, EntityPrama entityPrama)
+    : BaseEntity(std::move(entityPrama)), m_pTextPrama(std::move(textPrama)) {
 }
 
 int Text::Initialize() {
@@ -32,7 +32,7 @@ int Text::Initialize() {
         m_pTextPrama.ttfFont = nullptr;
         return -1;
     };
-    auto& color = m_pTextPrama.entityPrama.renders.SDLColor;
+    const auto& color = GetEntityPrama().renders.SDLColor;
     LOGGER(spdlog::level::info,
         !(TTF_SetTextColor(
             m_pTextPrama.ttfText,
@@ -53,25 +53,9 @@ int Text::Update() {
         m_pTextPrama.displayTime -= Context().windowCtx.deltatime;
         if (m_pTextPrama.displayTime <= 0.0f) {
             m_pTextPrama.isOutOfDisplay = true;
-            MarkAsBeDestory();
+            SetEntityPrama_Game_shouldBeDestory(true);
         }
     };
-    float renderX = 0.0f;
-    float renderY = 0.0f;
-    float windowX = 0.0f;
-    float windowY = 0.0f;
-    
-    SDL_GetMouseState(&windowX, &windowY);
-    
-    if (!SDL_RenderCoordinatesFromWindow(
-        Context().windowCtx.renderer,
-        windowX, windowY,
-        &renderX, &renderY)
-    ) spdlog::error("Mouse coordinate conversion failed: {}", SDL_GetError());
-
-    auto& pos = m_pTextPrama.entityPrama.games.position;
-    pos.x = renderX;
-    pos.y = renderY;
     return 0;
 };
 
@@ -79,8 +63,8 @@ int Text::Render() {
     if (!m_pTextPrama.isOutOfDisplay || !IsDisplayTimeInf()) {
         TTF_DrawRendererText(
             m_pTextPrama.ttfText,
-            m_pTextPrama.entityPrama.games.position.x,
-            m_pTextPrama.entityPrama.games.position.y
+            GetEntityPrama().games.position.x,
+            GetEntityPrama().games.position.y
         );
     }
     return 0;

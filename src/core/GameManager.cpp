@@ -32,9 +32,10 @@ int GameManager::Initialize() {
 
 int GameManager::Running() {
     SDL_Event event;
-    spdlog::info("Entering main looooooooop ......");
+    m_LoopCtx.lastFrame = SDL_GetTicks();
     while (Context().windowCtx.isRunning) {
         m_GameCtx.BeginFrame();
+        LoopDance();
         HandleEvents(event);
         Update();
         Render();
@@ -79,4 +80,41 @@ int GameManager::Destroy() {
     TTF_Quit();
     SDL_Quit();
     return 0;
-}
+};
+
+
+std::string GameManager::GetTimestamp() {
+    using namespace std::chrono;
+    auto now = system_clock::now();
+    auto time = system_clock::to_time_t(now);
+    auto ms = duration_cast<milliseconds>(
+        now.time_since_epoch()
+    ) % 1000;
+    std::tm local{};
+    localtime_r(&time, &local);
+    std::ostringstream out;
+    out << '['
+        << std::put_time(&local, "%Y-%m-%d %H:%M:%S")
+        << '.' << std::setfill('0') << std::setw(3) << ms.count()
+        << ']';
+    return out.str() + " ";
+};
+
+void GameManager::LoopDance() {
+    m_LoopCtx.now = SDL_GetTicks();
+    if (m_LoopCtx.now - m_LoopCtx.lastFrame >= static_cast<Uint64>(m_LoopCtx.danceTime)) {
+        std::string letters(9, 'o');
+        letters[m_LoopCtx.index] = 'O';
+        std::cout << GetTimestamp()
+                  << "["
+                  << "\033[32minfo\033[0m"
+                  << "]" 
+                  << " Entering main l"
+                  << letters
+                  << "p ......"
+                  << std::flush;
+        std::cout << '\r' << "\033[2K";
+        m_LoopCtx.index = (m_LoopCtx.index + 1) % 9;
+        m_LoopCtx.lastFrame = m_LoopCtx.now;
+    }
+};

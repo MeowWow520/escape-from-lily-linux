@@ -23,7 +23,7 @@ int EntityManager::Destroy() {
 
 int EntityManager::HandleLast() {
     for (auto it = m_entities.begin(); it != m_entities.end();) {
-        if ((*it)->IsThisEntityAlive()) {
+        if (!(*it)->GetEntityPrama_Game_shouldBeDestory()) {
             ++it;
             continue;
         }

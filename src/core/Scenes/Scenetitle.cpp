@@ -46,11 +46,12 @@ int Scenetitle::Initialize() {
     txp.fontPath = "assets/fonts/Noto_Sans_SC/static/NotoSansSC-Bold.ttf";
     txp.fontSize = 24;
     txp.ttfStype = TTF_STYLE_UNDERLINE;
-    txp.entityPrama.renders.SDLColor = SDL_Color(0xff, 0x00, 0x54, 0xff);
-    txp.entityPrama.games.position.x = 0;
-    txp.entityPrama.games.position.y = 0;
+    EntityPrama entityPrama{};
+    entityPrama.renders.SDLColor = SDL_Color(0xff, 0x00, 0x54, 0xff);
+    entityPrama.games.position.x = 0;
+    entityPrama.games.position.y = 0;
     
-    m_EntityManager.Create<Text>(txp);
+    m_EntityManager.Create<Text>(txp, entityPrama);
 
     return 0;
 };
