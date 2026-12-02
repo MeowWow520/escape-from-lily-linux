@@ -22,18 +22,17 @@ public:
             entity->Destroy();
             return nullptr;
         }
-
+        entity->SetEntityPrama_Game_entityID(GenerateEntityID());
         T* result = entity.get();
         m_entities.push_back(std::move(entity));
         return result;
     }
 
-    int Initialize() override;
     int Update() override;
     int Destroy() override;
     int HandleLast();
     int HandleCurrent();
-
+    int GenerateEntityID();
     const std::vector<std::unique_ptr<BaseEntity>>& Entities() const {
         return m_entities;
     }

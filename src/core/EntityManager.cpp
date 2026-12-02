@@ -3,13 +3,10 @@
 #include "EntityManager.h"
 
 
-int EntityManager::Initialize() {
-    return 0;
-}
 
 int EntityManager::Update() {
     return HandleLast();
-}
+};
 
 int EntityManager::Destroy() {
     for (auto& entity : m_entities) {
@@ -19,7 +16,7 @@ int EntityManager::Destroy() {
     }
     m_entities.clear();
     return 0;
-}
+};
 
 int EntityManager::HandleLast() {
     for (auto it = m_entities.begin(); it != m_entities.end();) {
@@ -32,8 +29,13 @@ int EntityManager::HandleLast() {
         it = m_entities.erase(it);
     }
     return 0;
-}
+};
 
 int EntityManager::HandleCurrent() {
     return 0;
-}
+};
+
+int EntityManager::GenerateEntityID() {
+    static Uint64 entityIDCounter = 0;
+    return ++entityIDCounter;
+};

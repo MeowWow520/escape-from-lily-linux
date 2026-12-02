@@ -27,7 +27,6 @@ struct TextPrama {
 class Text : public BaseEntity {
 public:
     using Prama = TextPrama;
-
     explicit Text(Prama textPrama = {}, EntityPrama entityPrama = {});
     ~Text() override = default;
 
@@ -40,5 +39,17 @@ public:
 
 private:
     TextPrama m_pTextPrama{};
+
+public:
+    SETGETTER(Text,           m_pTextPrama.text);
+    SETGETTER(FontPath,       m_pTextPrama.fontPath);
+    SETGETTER(FontSize,       m_pTextPrama.fontSize);
+    SETGETTER(TTF_Font,       m_pTextPrama.ttfFont);
+    SETGETTER(TTF_Text,       m_pTextPrama.ttfText);
+    SETGETTER(WrapWinth,      m_pTextPrama.wrapWinth);
+    SETGETTER(TTF_Stype,      m_pTextPrama.ttfStype);
+    SETGETTER(DisplayTime,    m_pTextPrama.displayTime);
+    SETGETTER(IsOutOfDisplay, m_pTextPrama.isOutOfDisplay);
+
 };
 #endif // TEXT_H

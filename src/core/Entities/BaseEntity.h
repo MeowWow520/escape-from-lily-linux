@@ -82,6 +82,7 @@ public:
     RENDER_SETGETTER(originalSize)
     RENDER_SETGETTER(scale)
     RENDER_SETGETTER(SDLColor)
+    RENDER_SETGETTER(SDLTexture)
     RENDER_SETGETTER(SDLBlendMode)
     RENDER_SETGETTER(texturePath)
 
