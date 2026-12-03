@@ -1,11 +1,14 @@
+// ------------------------------------------------------------
+// src/core/Scenes/Scenetitle.cpp
 // Created by MeowWow520 on 2026-11-29
-
+// ------------------------------------------------------------
 #include "Scenetitle.h"
 #include <SDL3_ttf/SDL_ttf.h>
 
 
 
 int Scenetitle::Initialize() {
+    spdlog::debug("Initializing title scene");
     SetScenePrama(ScPrama::sceneName, "Scenetitle");
     SetScenePrama(ScPrama::worldScale, glm::vec2(3,3));
     SetScenePrama(ScPrama::worldSize, glm::vec2(3840,2560));
@@ -26,6 +29,7 @@ int Scenetitle::Initialize() {
 
     LOGGER(spdlog::level::info, 
         (m_EntityManager.Initialize() != 0),
+        -1,
         "m_EntityManager.Initialize()"
     );
 
@@ -35,6 +39,7 @@ int Scenetitle::Initialize() {
     };
     LOGGER(spdlog::level::info,
         (m_EntityManager.Create<Text>(prama) == nullptr),
+        -1,
         "m_EntityManager.Create<Text>"
     );
 
@@ -51,12 +56,15 @@ int Scenetitle::Initialize() {
     entityPrama.games.position.x = 0;
     entityPrama.games.position.y = 0;
     
-    m_EntityManager.Create<Text>(txp, entityPrama);
+    if (!m_EntityManager.Create<Text>(txp, entityPrama)) {
+        return -1;
+    }
 
     return 0;
 };
 
 int Scenetitle::HandleEvents(SDL_Event& event) {
+    spdlog::trace("Title scene dispatching event type={}", event.type);
     for (const auto& entity : m_EntityManager.Entities()) {
         entity->HandleEvents(event);
     }
@@ -73,7 +81,9 @@ int Scenetitle::Update() {
 
 int Scenetitle::Render() {
     for (const auto& entity : m_EntityManager.Entities()) {
-        entity->Render();
+        if (entity->Render() != 0) {
+            return -1;
+        }
     }
     return 0;
 };

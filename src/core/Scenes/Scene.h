@@ -1,5 +1,9 @@
-// Created by MeowWow520 on 2026-11-28
-
+// ------------------------------------------------------------
+// src/core/Scenes/Scene.h
+// Created by MeowWow520 on 2026-11-30
+//
+// Scene class represents a scene in the game.
+// ------------------------------------------------------------
 #pragma once
 #ifndef SCENE_H
 #define SCENE_H

@@ -1,5 +1,13 @@
-// Created by MeowWow520 on 2026-11-25      
-
+// ------------------------------------------------------------
+// src/core/GameManager.h
+// Created by MeowWow520 on 2026-11-25
+// 
+// The GameManager class manages the main game loop, scenes,
+// and rendering.
+// 
+// ChatGPT-6.2-Astra Medium assist LoopDance() && 
+// GetTimestamp() on 2026-12-03
+// ------------------------------------------------------------
 #pragma once
 #ifndef GAMEMANAGER_H
 #define GAMEMANAGER_H
@@ -46,6 +54,7 @@ private:
     Scene* m_CurrrentScene{};
     GameCtx m_GameCtx;
     LoopDanceCtx m_LoopCtx;
+    glm::ivec2 m_lastLoggedWindowSize{0, 0};
 };
 
 #endif // GAMEMANAGER_H

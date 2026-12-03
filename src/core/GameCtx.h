@@ -1,10 +1,18 @@
+// ------------------------------------------------------------
+// src/core/GameCtx.h
 // Created by MeowWow520 on 2026-11-27
+//
+// GameCtx class manages the game context, including window
+// and rendering context.
+// ------------------------------------------------------------
 
 #pragma once
 #ifndef GAMECTX_H
 #define GAMECTX_H
 
+#include <nanovg.h>
 #include <SDL3/SDL.h>
+#include <SDL3/SDL_video.h>
 #include <SDL3_ttf/SDL_ttf.h>
 #include <glm/glm.hpp>
 #include <glm/fwd.hpp>
@@ -22,10 +30,10 @@ struct GameWindowCtx {
     glm::vec2 logicalSize{0,0};
     glm::vec2 resizedSize{0,0};
     SDL_Window* window{nullptr};
-    SDL_Renderer* renderer{nullptr};
+    SDL_GLContext glContext{nullptr};
 };
 struct GameManagerCtx {
-    TTF_TextEngine* ttfTextEngine;
+    NVGcontext* nvgContext{nullptr};
     // some other ctx shared between game classes
 }; 
 struct GameContext {

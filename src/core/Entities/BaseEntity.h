@@ -1,5 +1,9 @@
+// ------------------------------------------------------------
+// src/core/Entities/BaseEntity.h
 // Created by MeowWow520 on 2026-11-25
-
+// 
+// BaseEntity class represents a base entity in the game.
+// ------------------------------------------------------------
 #pragma once
 #ifndef BASEENTITY_H
 #define BASEENTITY_H

@@ -1,5 +1,9 @@
+// ------------------------------------------------------------
+// src/core/Entities/Text.h
 // Created by MeowWow520 on 2026-11-29
-
+//
+// Text class represents a text entity in the game.
+// ------------------------------------------------------------
 #pragma once
 #ifndef TEXT_H
 #define TEXT_H
@@ -19,8 +23,6 @@ struct TextPrama {
     float displayTime{-1.0f};
     bool isOutOfDisplay{false};
     int wrapWinth{0};
-    TTF_Font* ttfFont{nullptr};
-    TTF_Text* ttfText{nullptr};
     TTF_FontStyleFlags ttfStype{TTF_STYLE_NORMAL};
 };
 
@@ -39,15 +41,27 @@ public:
 
 private:
     TextPrama m_pTextPrama{};
+    int m_image{0};
+    glm::vec2 m_imageSize{0.0f};
+    bool m_imageDirty{true};
+
+    int RebuildImage();
 
 public:
-    SETGETTER(Text,           m_pTextPrama.text);
-    SETGETTER(FontPath,       m_pTextPrama.fontPath);
-    SETGETTER(FontSize,       m_pTextPrama.fontSize);
-    SETGETTER(TTF_Font,       m_pTextPrama.ttfFont);
-    SETGETTER(TTF_Text,       m_pTextPrama.ttfText);
-    SETGETTER(WrapWinth,      m_pTextPrama.wrapWinth);
-    SETGETTER(TTF_Stype,      m_pTextPrama.ttfStype);
+#define TEXT_SETGETTER(Name, Field) \
+    const decltype(TextPrama::Field)& Get##Name() const { return m_pTextPrama.Field; } \
+    void Set##Name(decltype(TextPrama::Field) value) { \
+        m_pTextPrama.Field = std::move(value); \
+        m_imageDirty = true; \
+    }
+
+    TEXT_SETGETTER(Text, text)
+    TEXT_SETGETTER(FontPath, fontPath)
+    TEXT_SETGETTER(FontSize, fontSize)
+    TEXT_SETGETTER(WrapWinth, wrapWinth)
+    TEXT_SETGETTER(TTF_Stype, ttfStype)
+#undef TEXT_SETGETTER
+
     SETGETTER(DisplayTime,    m_pTextPrama.displayTime);
     SETGETTER(IsOutOfDisplay, m_pTextPrama.isOutOfDisplay);
 

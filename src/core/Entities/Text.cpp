@@ -1,8 +1,13 @@
+// ------------------------------------------------------------
+// src/core/Entities/Text.cpp
 // Created by MeowWow520 on 2026-11-29
-
+// ------------------------------------------------------------
 #include "Text.h"
-#include <SDL3_ttf/SDL_ttf.h>
-#include <spdlog/common.h>
+
+#include <cstring>
+#include <memory>
+#include <vector>
+#include <nanovg.h>
 #include <spdlog/spdlog.h>
 
 
@@ -12,76 +17,132 @@ Text::Text(Prama textPrama, EntityPrama entityPrama)
 }
 
 int Text::Initialize() {
-    LOGGER(spdlog::level::info, 
-        ((m_pTextPrama.ttfFont = 
-            TTF_OpenFont(
-            m_pTextPrama.fontPath.c_str(),
-            m_pTextPrama.fontSize
-            )) == nullptr),
-        "m_pTextPrama.ttfFont.TTF_OpenFont"
-    );
-    m_pTextPrama.ttfText = TTF_CreateText(
-        Context().managerCtx.ttfTextEngine,
-        m_pTextPrama.ttfFont,
-        m_pTextPrama.text.c_str(),
-        m_pTextPrama.text.length()
-    );
-    if (m_pTextPrama.ttfText == nullptr) {
-        spdlog::error("m_pTextPrama.ttfText.TTF_CreateText() failed: ttftext is a nullptr");
-        TTF_CloseFont(m_pTextPrama.ttfFont);
-        m_pTextPrama.ttfFont = nullptr;
+    spdlog::debug("Initializing Text entity id={} text='{}' font='{}' size={} wrap={} style={}",
+        GetEntityPrama_Game_entityID(), m_pTextPrama.text, m_pTextPrama.fontPath,
+        m_pTextPrama.fontSize, m_pTextPrama.wrapWinth, m_pTextPrama.ttfStype);
+    return RebuildImage();
+}
+
+int Text::RebuildImage() {
+    auto* vg = Context().managerCtx.nvgContext;
+    if (!vg) {
+        spdlog::error("Text requires a NanoVG context");
         return -1;
-    };
-    const auto& color = GetEntityPrama().renders.SDLColor;
-    LOGGER(spdlog::level::info,
-        !(TTF_SetTextColor(
-            m_pTextPrama.ttfText,
-            color.r, color.g, 
-            color.b, color.a )),
-        "TTF_SetTextColor()"
-    );
-    
-    TTF_SetFontStyle(m_pTextPrama.ttfFont,m_pTextPrama.ttfStype);
-    TTF_SetTextWrapWidth(m_pTextPrama.ttfText, m_pTextPrama.wrapWinth);
+    }
+    if (m_pTextPrama.text.empty()) {
+        if (m_image) {
+            nvgDeleteImage(vg, m_image);
+            m_image = 0;
+        }
+        m_imageSize = glm::vec2(0.0f);
+        m_imageDirty = false;
+        return 0;
+    }
+
+    using Font = std::unique_ptr<TTF_Font, decltype(&TTF_CloseFont)>;
+    Font font(TTF_OpenFont(m_pTextPrama.fontPath.c_str(), m_pTextPrama.fontSize),
+        TTF_CloseFont);
+    if (!font) {
+        spdlog::error("TTF_OpenFont failed for {}: {}",
+            m_pTextPrama.fontPath, SDL_GetError());
+        return -1;
+    }
+    TTF_SetFontStyle(font.get(), m_pTextPrama.ttfStype);
+
+    // Rasterize white glyphs once; NanoVG applies the current entity color.
+    using Surface = std::unique_ptr<SDL_Surface, decltype(&SDL_DestroySurface)>;
+    Surface surface(TTF_RenderText_Blended_Wrapped(font.get(),
+        m_pTextPrama.text.c_str(), m_pTextPrama.text.size(),
+        SDL_Color{255, 255, 255, 255}, m_pTextPrama.wrapWinth), SDL_DestroySurface);
+    if (!surface) {
+        spdlog::error("Text rasterization failed: {}", SDL_GetError());
+        return -1;
+    }
+    Surface rgba(SDL_ConvertSurface(surface.get(), SDL_PIXELFORMAT_RGBA32),
+        SDL_DestroySurface);
+    if (!rgba || !SDL_LockSurface(rgba.get())) {
+        spdlog::error("Text surface conversion/locking failed: {}", SDL_GetError());
+        return -1;
+    }
+
+    const size_t rowBytes = static_cast<size_t>(rgba->w) * 4;
+    std::vector<unsigned char> pixels(rowBytes * rgba->h);
+    const auto* source = static_cast<const unsigned char*>(rgba->pixels);
+    for (int row = 0; row < rgba->h; ++row) {
+        std::memcpy(pixels.data() + row * rowBytes,
+            source + row * rgba->pitch, rowBytes);
+    }
+    SDL_UnlockSurface(rgba.get());
+
+    const int image = nvgCreateImageRGBA(vg, rgba->w, rgba->h, 0, pixels.data());
+    if (!image) {
+        spdlog::error("NanoVG text image creation failed");
+        return -1;
+    }
+    if (m_image) {
+        nvgDeleteImage(vg, m_image);
+    }
+    m_image = image;
+    m_imageSize = glm::vec2(rgba->w, rgba->h);
+    m_imageDirty = false;
+    spdlog::debug("Text image rebuilt id={} pixel_size={}x{}",
+        GetEntityPrama_Game_entityID(), rgba->w, rgba->h);
     return 0;
-};
+}
 
 int Text::Update() {
-    if ((m_pTextPrama.displayTime >= 0.0f &&
-        !m_pTextPrama.isOutOfDisplay) || !IsDisplayTimeInf())
-    {
+    if (!IsDisplayTimeInf() && !m_pTextPrama.isOutOfDisplay) {
         m_pTextPrama.displayTime -= Context().windowCtx.deltatime;
         if (m_pTextPrama.displayTime <= 0.0f) {
+            m_pTextPrama.displayTime = 0.0f;
             m_pTextPrama.isOutOfDisplay = true;
             SetEntityPrama_Game_shouldBeDestory(true);
+            spdlog::debug("Text display time expired id={}",
+                GetEntityPrama_Game_entityID());
         }
-    };
-    return 0;
-};
-
-int Text::Render() {
-    if (!m_pTextPrama.isOutOfDisplay || !IsDisplayTimeInf()) {
-        TTF_DrawRendererText(
-            m_pTextPrama.ttfText,
-            GetEntityPrama().games.position.x,
-            GetEntityPrama().games.position.y
-        );
-    }
-    return 0;
-};
-
-int Text::Destroy() {
-    if (m_pTextPrama.ttfText != nullptr) {
-        TTF_DestroyText(m_pTextPrama.ttfText);
-        m_pTextPrama.ttfText = nullptr;
-    }
-    if (m_pTextPrama.ttfFont != nullptr) {
-        TTF_CloseFont(m_pTextPrama.ttfFont);
-        m_pTextPrama.ttfFont = nullptr;
     }
     return 0;
 }
 
+int Text::Render() {
+    if (m_pTextPrama.isOutOfDisplay) {
+        return 0;
+    }
+    if (m_imageDirty && RebuildImage() != 0) {
+        return -1;
+    }
+    if (!m_image) {
+        return 0;
+    }
+
+    auto* vg = Context().managerCtx.nvgContext;
+    const auto& entity = GetEntityPrama();
+    const auto& color = entity.renders.SDLColor;
+    const auto& position = entity.games.position;
+    NVGpaint paint = nvgImagePattern(vg, position.x, position.y,
+        m_imageSize.x, m_imageSize.y, 0.0f, m_image, 1.0f);
+    paint.innerColor = paint.outerColor = nvgRGBA(color.r, color.g, color.b, color.a);
+
+    nvgSave(vg);
+    nvgBeginPath(vg);
+    nvgRect(vg, position.x, position.y, m_imageSize.x, m_imageSize.y);
+    nvgFillPaint(vg, paint);
+    nvgFill(vg);
+    nvgRestore(vg);
+    return 0;
+}
+
+int Text::Destroy() {
+    if (m_image) {
+        nvgDeleteImage(Context().managerCtx.nvgContext, m_image);
+        m_image = 0;
+        spdlog::debug("Text image released id={}", GetEntityPrama_Game_entityID());
+    }
+    m_imageSize = glm::vec2(0.0f);
+    m_imageDirty = true;
+    return 0;
+}
+
 bool Text::IsDisplayTimeInf() {
-    return m_pTextPrama.displayTime == -1 ? true : false;
-};
+    return m_pTextPrama.displayTime == -1.0f;
+}

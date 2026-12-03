@@ -1,5 +1,9 @@
+// ------------------------------------------------------------
+// src/core/Object.h
 // Created by MeowWow520 on 2026-11-26
-
+// 
+// Base class for all game objects.
+// ------------------------------------------------------------
 #pragma once
 #ifndef OBJECT_H
 #define OBJECT_H

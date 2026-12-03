@@ -1,5 +1,9 @@
-// Created by MeowWow520 on 2026-11-29
-
+// ------------------------------------------------------------
+// src/core/Scenes/Scenetitle.h
+// Created by MeowWow520 on 2026-11-30
+//
+// Scenetitle class represents the title scene of the game.
+// ------------------------------------------------------------
 #pragma once
 #ifndef SCENETITLE_H
 #define SCENETITLE_H
