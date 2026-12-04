@@ -21,6 +21,7 @@
 
 #include "Scenes/Scenetitle.h"
 #include "Object.h"
+#include "Input.h"
 #include "Scenes/Scene.h"
 
 
@@ -40,7 +41,7 @@ public:
     int Running();
 
     int Initialize() override;
-    int HandleEvents(SDL_Event& event) override;
+    int HandleEvents() override;
     int Update() override;
     int Render() override;
     int Destroy() override;

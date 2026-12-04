@@ -30,41 +30,26 @@ int Scenetitle::Initialize() {
     if (m_EntityManager.Initialize() != 0) {
         spdlog::error("EntityManager initialization failed");
         return -1;
-    }
-    
-    Text::Prama prama = {
-        .text = "Hello EntityManager!",
-        .displayTime = 100.0f
+    } else {
+        spdlog::debug("EntityManager initialized successfully");
     };
-    if (!m_EntityManager.Create<Text>(prama)) {
-        spdlog::error("Failed to create Text entity");
-        return -1;
-    }
 
-    // TEST
-    TextPrama txp;
-    txp.text = "MeowWow520";
-    txp.displayTime = -1;
-    txp.isOutOfDisplay = false;
-    txp.fontPath = "assets/fonts/Noto_Sans_SC/static/NotoSansSC-Bold.ttf";
-    txp.fontSize = 24;
-    txp.ttfStype = TTF_STYLE_UNDERLINE;
-    EntityPrama entityPrama{};
-    entityPrama.renders.SDLColor = SDL_Color(0xff, 0x00, 0x54, 0xff);
-    entityPrama.games.position.x = 0;
-    entityPrama.games.position.y = 0;
-    
-    if (!m_EntityManager.Create<Text>(txp, entityPrama)) {
+    m_Input.AttachGameContext(Context());
+    if (m_Input.Initialize() != 0) {
+        spdlog::error("Input initialization failed");
+        Destroy();
         return -1;
-    }
+    } else spdlog::debug("Input initialized successfully");
 
     return 0;
 };
 
-int Scenetitle::HandleEvents(SDL_Event& event) {
-    spdlog::trace("Title scene dispatching event type={}", event.type);
+int Scenetitle::HandleEvents() {
+    m_Input.HandleGameControllerEvent();
+    m_Input.HandleKeyBoardEvent();
+    m_Input.HandleMouseEvent();
     for (const auto& entity : m_EntityManager.Entities()) {
-        entity->HandleEvents(event);
+        entity->HandleEvents();
     }
     return 0;
 };

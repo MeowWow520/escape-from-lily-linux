@@ -31,7 +31,7 @@ enum class UIType {
 struct UIPrama {
     bool ableReactive{false};
     int layer{0};
-    glm::vec4 padding{0.0f};
+    glm::vec4 paddingOut{0.0f};
     UIType type{UIType::Default};
 };
 
@@ -47,6 +47,6 @@ public:
     SETGETTER(UIType, m_pUIPrama.type);
     SETGETTER(AbleReactive, m_pUIPrama.ableReactive);
     SETGETTER(Layer, m_pUIPrama.layer);
-    SETGETTER(Padding, m_pUIPrama.padding);
+    SETGETTER(PaddingOut, m_pUIPrama.paddingOut);
 };
 #endif // UI_H

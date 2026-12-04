@@ -38,21 +38,12 @@ public:
         const auto& size = entityConfig.renders.originalSize;
         const auto& render = entityConfig.renders;
         spdlog::trace(
-            "Created entity type={} id={} position=({}, {}) size=({}, {})",
+            "Created entity type = {} id = {} position = ({}, {}) size = ({}, {})",
             typeid(T).name(), entityID, position.x, position.y, size.x, size.y
-        );
-        spdlog::trace(
-            "Entity id={} visible={} mirror={}",
-            entityID, render.isVisible, render.isMirror
-        );
-        spdlog::trace(
-            "Entity id={} color=({}, {}, {}, {}) texture='{}'",
-            entityID, render.SDLColor.r, render.SDLColor.g,
-            render.SDLColor.b, render.SDLColor.a, render.texturePath
         );
         T* result = entity.get();
         m_entities.push_back(std::move(entity));
-        spdlog::debug("Entity stored in manager type={} id={} count={}",
+        spdlog::debug("Entity stored in manager type = {} id = {} count = {}",
             typeid(T).name(), entityID, m_entities.size());
         return result;
     }

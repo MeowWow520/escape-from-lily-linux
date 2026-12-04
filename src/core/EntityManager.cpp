@@ -11,16 +11,17 @@ int EntityManager::Update() {
 };
 
 int EntityManager::Destroy() {
-    spdlog::debug("Destroying EntityManager contents count={}", m_entities.size());
+    spdlog::debug("Destroying EntityManager contents count = {}", m_entities.size());
     for (auto& entity : m_entities) {
         if (entity != nullptr) {
-            spdlog::debug("Destroying entity id={} name='{}'",
+            spdlog::debug("Destroying entity id = {} name = '{}'",
                 entity->GetEntityPrama_Game_entityID(),
                 entity->GetEntityPrama_Game_name());
             entity->Destroy();
         }
     }
     m_entities.clear();
+    spdlog::debug("EntityManager contents destroyed");
     return 0;
 };
 
@@ -32,7 +33,7 @@ int EntityManager::HandleLast() {
         }
 
         (*it)->Destroy();
-        spdlog::debug("Removed expired entity id={} name='{}'",
+        spdlog::debug("Removed expired entity id = {} name = '{}'",
             (*it)->GetEntityPrama_Game_entityID(),
             (*it)->GetEntityPrama_Game_name());
         it = m_entities.erase(it);

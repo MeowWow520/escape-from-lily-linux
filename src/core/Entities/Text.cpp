@@ -17,9 +17,6 @@ Text::Text(Prama textPrama, EntityPrama entityPrama)
 };
 
 int Text::Initialize() {
-    spdlog::debug("Initializing Text entity id={} text='{}' font='{}' size={} wrap={} style={}",
-        GetEntityPrama_Game_entityID(), m_pTextPrama.text, m_pTextPrama.fontPath,
-        m_pTextPrama.fontSize, m_pTextPrama.wrapWinth, m_pTextPrama.ttfStype);
     return RebuildImage();
 };
 
@@ -49,7 +46,7 @@ int Text::RebuildImage() {
     }
     TTF_SetFontStyle(font.get(), m_pTextPrama.ttfStype);
 
-    // Rasterize white glyphs once; NanoVG applies the current entity color.
+    // rasterize white glyphs once; NanoVG applies the current entity color.
     using Surface = std::unique_ptr<SDL_Surface, decltype(&SDL_DestroySurface)>;
     Surface surface(TTF_RenderText_Blended_Wrapped(font.get(),
         m_pTextPrama.text.c_str(), m_pTextPrama.text.size(),
@@ -85,7 +82,7 @@ int Text::RebuildImage() {
     m_image = image;
     m_imageSize = glm::vec2(rgba->w, rgba->h);
     m_imageDirty = false;
-    spdlog::debug("Text image rebuilt id={} pixel_size={}x{}",
+    spdlog::debug("Text image rebuilt id = {} pixel_size = {} x {}",
         GetEntityPrama_Game_entityID(), rgba->w, rgba->h);
     return 0;
 };
@@ -97,7 +94,7 @@ int Text::Update() {
             m_pTextPrama.displayTime = 0.0f;
             m_pTextPrama.isOutOfDisplay = true;
             SetEntityPrama_Game_shouldBeDestory(true);
-            spdlog::debug("Text display time expired id={}",
+            spdlog::debug("Text display time expired id = {}",
                 GetEntityPrama_Game_entityID());
         }
     }
@@ -136,7 +133,7 @@ int Text::Destroy() {
     if (m_image) {
         nvgDeleteImage(Context().managerCtx.nvgContext, m_image);
         m_image = 0;
-        spdlog::debug("Text image released id={}", GetEntityPrama_Game_entityID());
+        spdlog::debug("Text image released id = {}", GetEntityPrama_Game_entityID());
     }
     m_imageSize = glm::vec2(0.0f);
     m_imageDirty = true;

@@ -48,11 +48,12 @@ private:
     int RebuildImage();
 
 public:
-#define TEXT_SETGETTER(Name, Field) \
-    const decltype(TextPrama::Field)& Get##Name() const { return m_pTextPrama.Field; } \
-    void Set##Name(decltype(TextPrama::Field) value) { \
-        m_pTextPrama.Field = std::move(value); \
-        m_imageDirty = true; \
+#define TEXT_SETGETTER(Name, Field)                       \
+    const decltype(TextPrama::Field)& Get##Name() const { \
+         return m_pTextPrama.Field; }                     \
+    void Set##Name(decltype(TextPrama::Field) value) {    \
+        m_pTextPrama.Field = std::move(value);            \
+        m_imageDirty = true;                              \
     }
 
     TEXT_SETGETTER(Text, text)

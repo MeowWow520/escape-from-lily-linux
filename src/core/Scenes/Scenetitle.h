@@ -12,6 +12,7 @@
 #include <spdlog/spdlog.h>
 
 #include "Scene.h"
+#include "../Input.h"
 #include "../Entities/Text.h"
 #include "../EntityManager.h"
 
@@ -23,7 +24,7 @@ public:
     ~Scenetitle() = default;
 
     int Initialize() override;
-    int HandleEvents(SDL_Event& event) override;
+    int HandleEvents() override;
     int Render() override;
     int Update() override;
     int Destroy() override;
@@ -31,5 +32,6 @@ protected:
 
 private:
     EntityManager m_EntityManager{};
+    Input m_Input{};
 };
 #endif // SCENETITLE_H

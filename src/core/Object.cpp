@@ -16,11 +16,7 @@ GameContext& Object::Context() const {
 };
 
 int Object::Initialize() { return 0; }
-int Object::HandleEvents(SDL_Event& event) { 
-    (void)event;
-    return 0;
-};
-
+int Object::HandleEvents() { return 0; };
 int Object::Render()  { return 0; };
 int Object::Update()  { return 0; };
 int Object::Destroy() { return 0; };

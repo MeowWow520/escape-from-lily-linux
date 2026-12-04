@@ -7,6 +7,7 @@
 // ------------------------------------------------------------
 
 #pragma once
+#include <SDL3/SDL_events.h>
 #ifndef GAMECTX_H
 #define GAMECTX_H
 
@@ -17,7 +18,6 @@
 #include <spdlog/spdlog.h>
 #include <glm/glm.hpp>
 #include <glm/fwd.hpp>
-
 
 
 
@@ -34,6 +34,7 @@ struct GameWindowCtx {
 };
 struct GameManagerCtx {
     NVGcontext* nvgContext{nullptr};
+    SDL_Event event;
     // some other ctx shared between game classes
 }; 
 struct GameContext {

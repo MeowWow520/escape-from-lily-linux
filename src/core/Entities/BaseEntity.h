@@ -75,7 +75,7 @@ public:
 
 #define RENDER_SETGETTER(Field) \
     SETGETTER(EntityPrama_Render_##Field, m_pEntityPrama.renders.Field)
-#define GAME_SETGETTER(Field)   \
+#define   GAME_SETGETTER(Field) \
     SETGETTER(EntityPrama_Game_##Field, m_pEntityPrama.games.Field)
 
     RENDER_SETGETTER(isTextureDirty)

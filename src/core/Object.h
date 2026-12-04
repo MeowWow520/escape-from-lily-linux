@@ -22,7 +22,7 @@ public:
     void AttachGameContext(GameContext& context);
 
     virtual int Initialize();
-    virtual int HandleEvents(SDL_Event& event);
+    virtual int HandleEvents();
     virtual int Render();
     virtual int Update();
     virtual int Destroy();

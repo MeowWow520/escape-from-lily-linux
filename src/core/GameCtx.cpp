@@ -20,7 +20,7 @@ int GameCtx::Initialize() {
     w.isRunning = false;
     w.logicalSize = glm::vec2(800, 600);
     w.title = "Escape from Lily";
-    spdlog::debug("Preparing window title='{}' logical_size={}x{} fps={}",
+    spdlog::debug("Preparing window title = '{}' logical_size = {} x {} fps = {}",
         w.title, w.logicalSize.x, w.logicalSize.y, w.FPS);
 
     if (!SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3) ||
@@ -28,17 +28,20 @@ int GameCtx::Initialize() {
         !SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE) ||
         !SDL_GL_SetAttribute(SDL_GL_STENCIL_SIZE, 8) ||
         !SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1)) {
-        spdlog::error("OpenGL attributes failed: {}", SDL_GetError());
+        spdlog::error("OpenGL 3.2 core attributes failed: {}", SDL_GetError());
         return -1;
     }
 
     w.window = SDL_CreateWindow(w.title, 800, 600,
-        SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY);
+        SDL_WINDOW_OPENGL |
+        SDL_WINDOW_RESIZABLE |
+        SDL_WINDOW_HIGH_PIXEL_DENSITY
+    );
     if (!w.window) {
         spdlog::error("SDL_CreateWindow failed: {}", SDL_GetError());
         return -1;
     }
-    spdlog::debug("SDL window created flags=OPENGL|RESIZABLE|HIGH_PIXEL_DENSITY");
+    spdlog::debug("SDL window created flags = OPENGL | RESIZABLE | HIGH_PIXEL_DENSITY");
 
     w.glContext = SDL_GL_CreateContext(w.window);
     if (!w.glContext || !SDL_GL_MakeCurrent(w.window, w.glContext)) {
@@ -84,7 +87,8 @@ int GameCtx::Destroy() {
         w.window = nullptr;
         spdlog::debug("SDL window destroyed");
     }
-    spdlog::info("Destroyed NanoVG, OpenGL context and window");
+    spdlog::debug("Destroyed NanoVG, OpenGL context and window");
+    spdlog::debug("Game context destroyed");
     return 0;
 };
 
