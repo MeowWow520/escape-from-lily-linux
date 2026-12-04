@@ -14,14 +14,14 @@
 
 Text::Text(Prama textPrama, EntityPrama entityPrama)
     : BaseEntity(std::move(entityPrama)), m_pTextPrama(std::move(textPrama)) {
-}
+};
 
 int Text::Initialize() {
     spdlog::debug("Initializing Text entity id={} text='{}' font='{}' size={} wrap={} style={}",
         GetEntityPrama_Game_entityID(), m_pTextPrama.text, m_pTextPrama.fontPath,
         m_pTextPrama.fontSize, m_pTextPrama.wrapWinth, m_pTextPrama.ttfStype);
     return RebuildImage();
-}
+};
 
 int Text::RebuildImage() {
     auto* vg = Context().managerCtx.nvgContext;
@@ -88,7 +88,7 @@ int Text::RebuildImage() {
     spdlog::debug("Text image rebuilt id={} pixel_size={}x{}",
         GetEntityPrama_Game_entityID(), rgba->w, rgba->h);
     return 0;
-}
+};
 
 int Text::Update() {
     if (!IsDisplayTimeInf() && !m_pTextPrama.isOutOfDisplay) {
@@ -102,7 +102,7 @@ int Text::Update() {
         }
     }
     return 0;
-}
+};
 
 int Text::Render() {
     if (m_pTextPrama.isOutOfDisplay) {
@@ -130,7 +130,7 @@ int Text::Render() {
     nvgFill(vg);
     nvgRestore(vg);
     return 0;
-}
+};
 
 int Text::Destroy() {
     if (m_image) {
@@ -141,8 +141,8 @@ int Text::Destroy() {
     m_imageSize = glm::vec2(0.0f);
     m_imageDirty = true;
     return 0;
-}
+};
 
 bool Text::IsDisplayTimeInf() {
     return m_pTextPrama.displayTime == -1.0f;
-}
+};

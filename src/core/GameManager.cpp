@@ -27,7 +27,7 @@ int GameManager::Initialize() {
     }
     AttachGameContext(m_GameCtx.GetGameContext());
     spdlog::debug("GameManager attached to shared game context");
-    
+
     m_CurrrentScene = new Scenetitle();
     m_CurrrentScene->AttachGameContext(Context());
     if (m_CurrrentScene->Initialize() != 0) {
@@ -38,7 +38,7 @@ int GameManager::Initialize() {
     spdlog::info("Current scene: {}", m_CurrrentScene->GetScenePrama().sceneName);
 
     return 0;
-}
+};
 
 int GameManager::Running() {
     SDL_Event event;
@@ -55,7 +55,7 @@ int GameManager::Running() {
     }
     Destroy();
     return 0;
-}
+};
 
 int GameManager::HandleEvents(SDL_Event& event) {
     while (SDL_PollEvent(&event)) {
@@ -78,11 +78,11 @@ int GameManager::HandleEvents(SDL_Event& event) {
         }
     }
     return 0;
-}
+};
 
 int GameManager::Update() {
     return m_CurrrentScene ? m_CurrrentScene->Update() : 0;
-}
+};
 
 int GameManager::Render() {
     auto& w = Context().windowCtx;
@@ -133,7 +133,7 @@ int GameManager::Render() {
         return -1;
     }
     return 0;
-}
+};
 
 int GameManager::Destroy() {
     spdlog::debug("Shutting down GameManager");

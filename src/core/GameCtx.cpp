@@ -62,7 +62,7 @@ int GameCtx::Initialize() {
     spdlog::info("Graphics context ready for {} ({}x{})", w.title,
         w.logicalSize.x, w.logicalSize.y);
     return 0;
-}
+};
 
 int GameCtx::Destroy() {
     auto& w = m_GameContext.windowCtx;
@@ -86,7 +86,7 @@ int GameCtx::Destroy() {
     }
     spdlog::info("Destroyed NanoVG, OpenGL context and window");
     return 0;
-}
+};
 
 void GameCtx::BeginFrame() {
     auto& w = m_GameContext.windowCtx;
@@ -97,7 +97,7 @@ void GameCtx::BeginFrame() {
 
     w.deltatime = std::min(dt, 0.1f);
     w.lastFrameTime = now;
-}
+};
 
 void GameCtx::EndFrame() {
     auto& w = m_GameContext.windowCtx;
@@ -116,4 +116,4 @@ void GameCtx::EndFrame() {
             static_cast<double>(frequency));
         SDL_DelayPrecise(remainNs);
     }
-}
+};
