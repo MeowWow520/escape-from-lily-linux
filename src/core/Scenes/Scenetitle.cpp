@@ -27,21 +27,19 @@ int Scenetitle::Initialize() {
 
     m_EntityManager.AttachGameContext(Context());
 
-    LOGGER(spdlog::level::info, 
-        (m_EntityManager.Initialize() != 0),
-        -1,
-        "m_EntityManager.Initialize()"
-    );
-
+    if (m_EntityManager.Initialize() != 0) {
+        spdlog::error("EntityManager initialization failed");
+        return -1;
+    }
+    
     Text::Prama prama = {
         .text = "Hello EntityManager!",
         .displayTime = 100.0f
     };
-    LOGGER(spdlog::level::info,
-        (m_EntityManager.Create<Text>(prama) == nullptr),
-        -1,
-        "m_EntityManager.Create<Text>"
-    );
+    if (!m_EntityManager.Create<Text>(prama)) {
+        spdlog::error("Failed to create Text entity");
+        return -1;
+    }
 
     // TEST
     TextPrama txp;

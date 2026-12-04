@@ -14,10 +14,10 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_video.h>
 #include <SDL3_ttf/SDL_ttf.h>
+#include <spdlog/spdlog.h>
 #include <glm/glm.hpp>
 #include <glm/fwd.hpp>
 
-#include "Logger.h"
 
 
 

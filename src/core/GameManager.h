@@ -19,7 +19,6 @@
 #include <spdlog/spdlog.h>
 #include <SDL3_ttf/SDL_ttf.h>
 
-#include "Logger.h"
 #include "Scenes/Scenetitle.h"
 #include "Object.h"
 #include "Scenes/Scene.h"

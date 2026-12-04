@@ -10,9 +10,9 @@
 #define ENTITYMANAGER_H
 
 #include <typeinfo>
-
+#include <spdlog/spdlog.h>
 #include "Entities/BaseEntity.h"
-#include "Logger.h"
+
 #include "Object.h"
 
 
@@ -41,13 +41,15 @@ public:
             "Created entity type={} id={} position=({}, {}) size=({}, {})",
             typeid(T).name(), entityID, position.x, position.y, size.x, size.y
         );
-        LOGGER(spdlog::level::info, false, nullptr,
+        spdlog::trace(
             "Entity id={} visible={} mirror={}",
-            entityID, render.isVisible, render.isMirror);
-        LOGGER(spdlog::level::info, false, nullptr,
+            entityID, render.isVisible, render.isMirror
+        );
+        spdlog::trace(
             "Entity id={} color=({}, {}, {}, {}) texture='{}'",
             entityID, render.SDLColor.r, render.SDLColor.g,
-            render.SDLColor.b, render.SDLColor.a, render.texturePath);
+            render.SDLColor.b, render.SDLColor.a, render.texturePath
+        );
         T* result = entity.get();
         m_entities.push_back(std::move(entity));
         spdlog::debug("Entity stored in manager type={} id={} count={}",

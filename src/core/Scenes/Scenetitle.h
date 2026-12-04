@@ -9,9 +9,8 @@
 #define SCENETITLE_H
 
 #include <glm/detail/qualifier.hpp>
-#include <spdlog/common.h>
+#include <spdlog/spdlog.h>
 
-#include "../Logger.h"
 #include "Scene.h"
 #include "../Entities/Text.h"
 #include "../EntityManager.h"

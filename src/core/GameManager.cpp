@@ -11,23 +11,23 @@
 
 
 int GameManager::Initialize() {
-    LOGGER(
-        spdlog::level::info,
-        !SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO),
-        -1,
-        "SDL_Init()"
-    );
-    LOGGER(spdlog::level::info, !TTF_Init(), -1, "TTF_Init()");
+    if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO)) {
+        spdlog::error("Failed to initialize SDL: {}", SDL_GetError());
+        return -1;
+    }
+    if (!TTF_Init()) {
+        spdlog::error("Failed to initialize TTF: {}", SDL_GetError());
+        return -1;
+    }
 
-    LOGGER(
-        spdlog::level::info,
-        (m_GameCtx.Initialize() != 0),
-        -1,
-        "GameManager.m_GameCtx.IniInitialize()"
-    );
-    
+    if (m_GameCtx.Initialize() != 0) {
+        spdlog::error("Game context initialization failed");
+        Destroy();
+        return -1;
+    }
     AttachGameContext(m_GameCtx.GetGameContext());
     spdlog::debug("GameManager attached to shared game context");
+    
     m_CurrrentScene = new Scenetitle();
     m_CurrrentScene->AttachGameContext(Context());
     if (m_CurrrentScene->Initialize() != 0) {
@@ -42,7 +42,6 @@ int GameManager::Initialize() {
 
 int GameManager::Running() {
     SDL_Event event;
-    spdlog::debug("Entering main game loop");
     m_LoopCtx.lastFrame = SDL_GetTicks();
     while (Context().windowCtx.isRunning) {
         m_GameCtx.BeginFrame();

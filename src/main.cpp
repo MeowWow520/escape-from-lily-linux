@@ -4,7 +4,7 @@
 // 
 // Main entry point for the Escape from Lily game.
 // ------------------------------------------------------------
-#include "core/Logger.h"
+#include <spdlog/spdlog.h>
 #include "core/GameManager.h"
 
 
@@ -14,11 +14,10 @@ int main() {
     
     GameManager gameManager;
 
-    LOGGER(spdlog::level::info,
-        gameManager.Initialize(),
-        -1,
-        "GameManager Initialize()"
-    );
+    if (gameManager.Initialize() != 0) {
+        spdlog::error("GameManager initialization failed");
+        return -1;
+    }
     
     return gameManager.Running();
 }
