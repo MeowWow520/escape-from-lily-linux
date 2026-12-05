@@ -34,6 +34,7 @@ struct UIPrama {
     int layer{0};
     glm::vec4 paddingOut{0.0f};
     UIType type{UIType::Default};
+    EntityPrama entityPrama{};
 };
 
 class UI : public BaseEntity {
@@ -42,7 +43,7 @@ private:
 
 public:
     using Prama = UIPrama;
-    explicit UI(Prama uiPrama = {}, EntityPrama entityPrama = {});
+    explicit UI(Prama uiPrama = {});
     ~UI() override = default;
 
     SETGETTER(UIType, m_pUIPrama.type);

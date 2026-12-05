@@ -6,6 +6,6 @@
 
 
 
-UI::UI(Prama uiPrama, EntityPrama entityPrama)
-    : BaseEntity(std::move(entityPrama)),
+UI::UI(Prama uiPrama)
+    : BaseEntity(std::move(uiPrama.entityPrama)),
       m_pUIPrama(std::move(uiPrama)) {}

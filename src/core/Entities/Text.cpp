@@ -12,8 +12,9 @@
 
 
 
-Text::Text(Prama textPrama, EntityPrama entityPrama)
-    : BaseEntity(std::move(entityPrama)), m_pTextPrama(std::move(textPrama)) {
+Text::Text(Prama textPrama)
+    : BaseEntity(std::move(textPrama.entityPrama)),
+    m_pTextPrama(std::move(textPrama)) {
 };
 
 int Text::Initialize() {

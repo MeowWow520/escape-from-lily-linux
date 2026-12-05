@@ -12,7 +12,7 @@ int Input::HandleKeyBoardEvent() {
 };
 
 int Input::HandleMouseEvent() {
-    SDL_Event event = GameContext().managerCtx.event;
+    const auto& event = Context().managerCtx.event;
     if (event.type == SDL_EVENT_MOUSE_MOTION) {
         if (m_bIsLogMouseMotion)
             spdlog::trace("`SDL_EVENT_MOUSE_MOTION received mouse is in ({}, {})",
@@ -25,7 +25,7 @@ int Input::HandleMouseEvent() {
     } 
     if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN ||
             event.type == SDL_EVENT_MOUSE_BUTTON_UP) {
-        if (m_bIsLogMouseClick)
+        if (false)
             spdlog::debug("Mouse button {} {} at ({:.1f}, {:.1f})",
                 event.button.button,
                 event.type == SDL_EVENT_MOUSE_BUTTON_DOWN ? "pressed" : "released",

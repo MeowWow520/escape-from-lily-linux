@@ -21,9 +21,11 @@ class EntityManager : public Object {
 public:
     template <typename T>
         requires std::derived_from<T, BaseEntity>
-    T* Create(typename T::Prama prama = {}, EntityPrama entityPrama = {}) {
+    T* Create(typename T::Prama prama = {}) {
+        static_assert(requires (typename T::Prama& p) { p.entityPrama; },
+                      "T::Prama must contain an EntityPrama member");
         spdlog::debug("Creating entity type {}", typeid(T).name());
-        auto entity = std::make_unique<T>(std::move(prama), std::move(entityPrama));
+        auto entity = std::make_unique<T>(std::move(prama));
         entity->AttachGameContext(Context());
 
         if (entity->Initialize() != 0) {

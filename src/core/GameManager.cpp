@@ -71,7 +71,7 @@ int GameManager::Running() {
 };
 
 int GameManager::HandleEvents() {
-    auto event = GameContext().managerCtx.event;
+    auto& event = Context().managerCtx.event;
     while (SDL_PollEvent(&event)) {
         if (event.type == SDL_EVENT_QUIT) {
             Context().windowCtx.isRunning = false;

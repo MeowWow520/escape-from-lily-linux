@@ -3,7 +3,6 @@
 // Created by MeowWow520 on 2026-11-29
 // ------------------------------------------------------------
 #include "Scenetitle.h"
-#include <SDL3_ttf/SDL_ttf.h>
 
 
 
@@ -41,16 +40,17 @@ int Scenetitle::Initialize() {
         return -1;
     } else spdlog::debug("Input initialized successfully");
 
-
+    // test
     ButtonPrama prama = {};
-    prama.buttonsize =glm::vec2{50,50};
+    prama.buttonsize = glm::vec2{240 / 3,100 / 3};
     prama.type = UIType::Button;
-    EntityPrama enprama = {};
-    enprama.games.position = glm::vec4{20,20,20,20};
-    enprama.renders.isVisible = true;
-    enprama.renders.SDLColor = SDL_Color{0xff,0x00,0x00,0xff};
-    prama.backgrdColor = SDL_Color{0xff,0x00,0x54,0xff};
-    m_EntityManager.Create<Button>(prama, enprama);
+    prama.backgrdColor = SDL_Color{0x60,0xa5,0xfa,0xff};
+    prama.onHoverColor = SDL_Color{0x25,0x63,0xeb,0xff};
+    prama.pressedColor = SDL_Color{0xff,0x6b,0xcb,0xff};
+    prama.entityPrama.games.position = glm::vec4{200,200,200,200};
+    prama.entityPrama.renders.isVisible = true;
+    prama.roundedRectrad = glm::vec4{50.0f / 3.0f};
+    m_EntityManager.Create<Button>(prama);
     return 0;
 };
 

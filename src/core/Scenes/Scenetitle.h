@@ -8,8 +8,9 @@
 #ifndef SCENETITLE_H
 #define SCENETITLE_H
 
-#include <glm/detail/qualifier.hpp>
 #include <spdlog/spdlog.h>
+#include <SDL3_ttf/SDL_ttf.h>
+#include <glm/detail/qualifier.hpp>
 
 #include "Scene.h"
 #include "../Input.h"

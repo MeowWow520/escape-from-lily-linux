@@ -17,19 +17,20 @@
 
 
 struct TextPrama {
-    std::string text{"thereisnotext"};
-    std::string fontPath{"/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"};
+    int wrapWinth{0};
     float fontSize{50.0f};
     float displayTime{-1.0f};
     bool isOutOfDisplay{false};
-    int wrapWinth{0};
+    std::string text{"thereisnotext"};
+    std::string fontPath{"/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"};
     TTF_FontStyleFlags ttfStype{TTF_STYLE_NORMAL};
+    EntityPrama entityPrama{};
 };
 
 class Text : public BaseEntity {
 public:
     using Prama = TextPrama;
-    explicit Text(Prama textPrama = {}, EntityPrama entityPrama = {});
+    explicit Text(Prama textPrama = {});
     ~Text() override = default;
 
     int Initialize() override;
