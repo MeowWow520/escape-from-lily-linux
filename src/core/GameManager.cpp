@@ -2,13 +2,8 @@
 // src/core/GameManager.cpp
 // Created by MeowWow520 on 2026-11-26
 // ------------------------------------------------------------
-#include <SDL3/SDL_events.h>
-#include <SDL3/SDL_opengl.h>
-#include <nanovg.h>
-#include <algorithm>
-
 #include "GameManager.h"
-#include "GameCtx.h"
+
 
 
 
@@ -116,11 +111,7 @@ int GameManager::Render() {
     nvgBeginFrame(vg, width, height,
         static_cast<float>(pixelWidth) / width
     );
-    const float scale = std::min(width / w.logicalSize.x, height / w.logicalSize.y);
-    const glm::ivec2 offset = glm::ivec2(
-        (width  - w.logicalSize.x * scale) * 0.5f,
-        (height - w.logicalSize.y * scale) * 0.5f
-    );
+    const auto [scale, offset] = w.GetViewport(width, height);
     nvgSave(vg);
     nvgScissor(vg, offset.x, offset.y,
         w.logicalSize.x * scale, w.logicalSize.y * scale

@@ -11,6 +11,7 @@
 #ifndef GAMECTX_H
 #define GAMECTX_H
 
+#include <algorithm>
 #include <nanovg.h>
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_video.h>
@@ -20,6 +21,11 @@
 #include <glm/fwd.hpp>
 
 
+
+struct GameViewport {
+    float scale;
+    glm::vec2 offset;
+};
 
 struct GameWindowCtx {
     bool isRunning{false};
@@ -31,6 +37,11 @@ struct GameWindowCtx {
     glm::vec2 resizedSize{0,0};
     SDL_Window* window{nullptr};
     SDL_GLContext glContext{nullptr};
+
+    GameViewport GetViewport(int width, int height) const {
+        const float scale = std::min(width / logicalSize.x, height / logicalSize.y);
+        return {scale, glm::floor((glm::vec2(width, height) - logicalSize * scale) * 0.5f)};
+    }
 };
 struct GameManagerCtx {
     NVGcontext* nvgContext{nullptr};

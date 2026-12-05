@@ -6,6 +6,12 @@
 
 
 
+namespace {
+std::string ClickCountText(Uint64 count) {
+    return "You have clicked " + std::to_string(count) + (count == 1 ? " time" : " times");
+}
+}
+
 int Scenetitle::Initialize() {
     spdlog::debug("Initializing title scene");
     SetScenePrama(ScPrama::sceneName, "Scenetitle");
@@ -40,17 +46,40 @@ int Scenetitle::Initialize() {
         return -1;
     } else spdlog::debug("Input initialized successfully");
 
-    // test
-    ButtonPrama prama = {};
-    prama.buttonsize = glm::vec2{240 / 3,100 / 3};
-    prama.type = UIType::Button;
-    prama.backgrdColor = SDL_Color{0x60,0xa5,0xfa,0xff};
-    prama.onHoverColor = SDL_Color{0x25,0x63,0xeb,0xff};
-    prama.pressedColor = SDL_Color{0xff,0x6b,0xcb,0xff};
-    prama.entityPrama.games.position = glm::vec4{200,200,200,200};
-    prama.entityPrama.renders.isVisible = true;
-    prama.roundedRectrad = glm::vec4{50.0f / 3.0f};
-    m_EntityManager.Create<Button>(prama);
+    const auto size = Context().windowCtx.logicalSize;
+    TextPrama counter{};
+    counter.centered = true;
+    counter.fontSize = 36.0f;
+    counter.entityPrama.games.position = {size.x * 0.5f, size.y * 0.34f, 0, 0};
+    counter.entityPrama.renders.SDLColor = {46, 30, 50, 255};
+    counter.entityPrama.renders.isVisible = true;
+    m_clickCount = 0;
+    counter.text = ClickCountText(m_clickCount);
+    m_counterText = m_EntityManager.Create<Text>(counter);
+    if (!m_counterText)
+        return -1;
+
+    ButtonPrama button{};
+    button.ableReactive = true;
+    button.buttonsize = {180, 56};
+    const glm::vec2 center{size.x * 0.5f, size.y * 0.5f};
+    button.entityPrama.games.position = glm::vec4(center - button.buttonsize * 0.5f, 0, 0);
+    button.entityPrama.renders.isVisible = true;
+    button.backgrdColor = {41, 76, 150, 255};
+    button.onHoverColor = {49, 90, 177, 255};
+    button.pressedColor = {32, 53, 105, 255};
+    button.roundedRectrad = glm::vec4(14.0f);
+    m_clickButton = m_EntityManager.Create<Button>(button);
+    if (!m_clickButton)
+        return -1;
+
+    TextPrama label = counter;
+    label.text = "Click";
+    label.fontSize = 24.0f;
+    label.entityPrama.games.position = glm::vec4(center, 0, 0);
+    label.entityPrama.renders.SDLColor = {255, 255, 255, 255};
+    if (!m_EntityManager.Create<Text>(label))
+        return -1;
     return 0;
 };
 
@@ -60,6 +89,10 @@ int Scenetitle::HandleEvents() {
     m_Input.HandleMouseEvent();
     for (const auto& entity : m_EntityManager.Entities()) {
         entity->HandleEvents();
+    }
+    if (m_clickButton->IsClicked()) {
+        ++m_clickCount;
+        m_counterText->SetText(ClickCountText(m_clickCount));
     }
     return 0;
 };

@@ -51,6 +51,8 @@ public:
     int Destroy() override;
 
 private:
+    bool ContainsWindowPoint(glm::vec2 point);
+    bool m_clicked{false};
     ButtonPrama m_ButtonPrama{};
 
 public:

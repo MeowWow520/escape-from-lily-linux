@@ -35,5 +35,8 @@ protected:
 private:
     EntityManager m_EntityManager{};
     Input m_Input{};
+    Button* m_clickButton{nullptr};
+    Text* m_counterText{nullptr};
+    Uint64 m_clickCount{0};
 };
 #endif // SCENETITLE_H

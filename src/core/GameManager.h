@@ -18,8 +18,12 @@
 #include <spdlog/common.h>
 #include <spdlog/spdlog.h>
 #include <SDL3_ttf/SDL_ttf.h>
+#include <SDL3/SDL_events.h>
+#include <SDL3/SDL_opengl.h>
+#include <nanovg.h>
 
 #include "Scenes/Scenetitle.h"
+#include "GameCtx.h"
 #include "Object.h"
 #include "Input.h"
 #include "Scenes/Scene.h"

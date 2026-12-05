@@ -116,7 +116,9 @@ int Text::Render() {
     auto* vg = Context().managerCtx.nvgContext;
     const auto& entity = GetEntityPrama();
     const auto& color = entity.renders.SDLColor;
-    const auto& position = entity.games.position;
+    glm::vec2 position = entity.games.position;
+    if (m_pTextPrama.centered)
+        position -= m_imageSize * 0.5f;
     NVGpaint paint = nvgImagePattern(vg, position.x, position.y,
         m_imageSize.x, m_imageSize.y, 0.0f, m_image, 1.0f);
     paint.innerColor = paint.outerColor = nvgRGBA(color.r, color.g, color.b, color.a);

@@ -26,11 +26,12 @@ int Button::Initialize() {
 int Button::HandleEvents() {
     const auto& event = Context().managerCtx.event;
 
+    m_clicked = false;
     switch (event.type) {
         case SDL_EVENT_MOUSE_BUTTON_DOWN: {
             if (event.button.button != SDL_BUTTON_LEFT)
                 break;
-            const bool contains = IsContains({
+            const bool contains = ContainsWindowPoint({
                 event.button.x,
                 event.button.y
             });
@@ -41,6 +42,7 @@ int Button::HandleEvents() {
         case SDL_EVENT_MOUSE_BUTTON_UP: {
             if (event.button.button != SDL_BUTTON_LEFT)
                 break;
+            m_clicked = GetIsPressed() && ContainsWindowPoint({event.button.x, event.button.y});
             SetIsPressed(false);
             break;
         }
@@ -67,7 +69,7 @@ int Button::Update() {
         &mousePosition.x,
         &mousePosition.y
     );
-    SetIsHovered(IsContains(mousePosition));
+    SetIsHovered(ContainsWindowPoint(mousePosition));
     return 0;
 };
 
@@ -149,8 +151,16 @@ bool Button::IsContains(const glm::vec2& point) {
            checkCorner(x,          size.y - y, rad.w);   // leftdown
 };
 
-bool Button::IsClicked() {
+bool Button::ContainsWindowPoint(glm::vec2 point) {
+    const auto& window = Context().windowCtx;
+    int width, height;
+    if (!SDL_GetWindowSize(window.window, &width, &height) || width <= 0 || height <= 0)
+        return false;
+    const auto [scale, offset] = window.GetViewport(width, height);
+    return IsContains((point - offset) / scale);
+}
 
-    return false;
+bool Button::IsClicked() {
+    return m_clicked;
 };
 

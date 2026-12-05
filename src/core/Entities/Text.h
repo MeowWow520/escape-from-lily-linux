@@ -17,6 +17,7 @@
 
 
 struct TextPrama {
+    bool centered{false}; // Position marks the center of the text image.
     int wrapWinth{0};
     float fontSize{50.0f};
     float displayTime{-1.0f};
