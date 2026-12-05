@@ -5,11 +5,12 @@
 // Button class represents a button UI element in the game.
 // ------------------------------------------------------------
 #pragma once
-#include <glm/ext/vector_float2.hpp>
 #ifndef BUTTON_H
 #define BUTTON_H
 
 #include <nanovg.h>
+#include <utility>
+#include <glm/ext/vector_float2.hpp>
 
 #include "UI.h"
 

@@ -41,6 +41,16 @@ int Scenetitle::Initialize() {
         return -1;
     } else spdlog::debug("Input initialized successfully");
 
+
+    ButtonPrama prama = {};
+    prama.buttonsize =glm::vec2{50,50};
+    prama.type = UIType::Button;
+    EntityPrama enprama = {};
+    enprama.games.position = glm::vec4{20,20,20,20};
+    enprama.renders.isVisible = true;
+    enprama.renders.SDLColor = SDL_Color{0xff,0x00,0x00,0xff};
+    prama.backgrdColor = SDL_Color{0xff,0x00,0x54,0xff};
+    m_EntityManager.Create<Button>(prama, enprama);
     return 0;
 };
 

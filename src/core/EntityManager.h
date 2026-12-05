@@ -36,7 +36,6 @@ public:
         const auto& entityConfig = entity->GetEntityPrama();
         const auto& position = entityConfig.games.position;
         const auto& size = entityConfig.renders.originalSize;
-        const auto& render = entityConfig.renders;
         spdlog::trace(
             "Created entity type = {} id = {} position = ({}, {}) size = ({}, {})",
             typeid(T).name(), entityID, position.x, position.y, size.x, size.y

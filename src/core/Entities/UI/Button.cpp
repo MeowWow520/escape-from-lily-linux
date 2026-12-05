@@ -5,6 +5,10 @@
 #include "Button.h"
 
 
+Button::Button(Prama buttonPrama, EntityPrama entityPrama)
+    : UI(buttonPrama, std::move(entityPrama)),
+      m_ButtonPrama(std::move(buttonPrama)) {}
+
 
 int Button::Initialize() {
     spdlog::debug("Initializing Button entity id = {} text = '{}' style = {}",

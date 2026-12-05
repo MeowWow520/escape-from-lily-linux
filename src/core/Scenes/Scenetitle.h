@@ -14,6 +14,7 @@
 #include "Scene.h"
 #include "../Input.h"
 #include "../Entities/Text.h"
+#include "../Entities/UI/Button.h"
 #include "../EntityManager.h"
 
 
