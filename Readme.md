@@ -12,5 +12,9 @@ The linux ver. for `escape-from-lily`, created in 2026/11/25 22:45
 - [libsdl-org/SDL3_ttf](https://github.com/libsdl-org/SDL_ttf)
 - [libsdl-org/SDL3_mixer](https://github.com/libsdl-org/SDL_mixer)
 
+### Gallery
+
+![](./gallery/Screenshot_20261210_235536.png)
+
 ### LICENSE
 ALL TNE CODE ARE UNDER GNU GENERAL PUBLIC LICENSE Version 3 (GPL-3)
