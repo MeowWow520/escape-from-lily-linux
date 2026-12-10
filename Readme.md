@@ -14,7 +14,7 @@ The linux ver. for `escape-from-lily`, created in 2026/11/25 22:45
 
 ### Gallery
 
-![](./gallery/Screenshot_20261210_235536.png)
+<img src="./gallery/Screenshot_20261210_235536.png" width="50%" height="50%">
 
 ### LICENSE
 ALL TNE CODE ARE UNDER GNU GENERAL PUBLIC LICENSE Version 3 (GPL-3)
