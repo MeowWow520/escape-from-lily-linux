@@ -16,6 +16,7 @@
 #include "../Input.h"
 #include "../Entities/Text.h"
 #include "../Entities/UI/Button.h"
+#include "../Entities/UI/Image.h"
 #include "../EntityManager.h"
 
 
@@ -28,6 +29,7 @@ public:
     int Initialize() override;
     int HandleEvents() override;
     int Render() override;
+    int RenderSDL() override;
     int Update() override;
     int Destroy() override;
 protected:

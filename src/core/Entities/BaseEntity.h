@@ -14,6 +14,7 @@
 #include <cinttypes>
 #include <SDL3/SDL.h>
 #include <glm/glm.hpp>
+
 #include "../Object.h"
 
 
@@ -26,6 +27,7 @@ struct RenderPrama {
     // Hitbox .xy = box wigth and height, center is point(0, 0)
     glm::vec2 hitbox{0.0f,0.0f};
     glm::vec2 originalSize{0.0f,0.0f};
+    glm::vec2 textureSize{0.0f,0.0f};
     // Scale .xy = scale center, .wh = scale level in diff
     glm::vec4 scale{1.0f,1.0f,0.5f,0.5f};
     SDL_Texture* SDLTexture{nullptr};
@@ -89,6 +91,7 @@ public:
     RENDER_SETGETTER(SDLTexture)
     RENDER_SETGETTER(SDLBlendMode)
     RENDER_SETGETTER(texturePath)
+    RENDER_SETGETTER(textureSize)
 
     GAME_SETGETTER(health)
     GAME_SETGETTER(currentSpeed)

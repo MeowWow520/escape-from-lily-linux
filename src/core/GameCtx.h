@@ -8,6 +8,7 @@
 
 #pragma once
 #include <SDL3/SDL_events.h>
+#include <SDL3/SDL_render.h>
 #ifndef GAMECTX_H
 #define GAMECTX_H
 
@@ -30,6 +31,7 @@ struct GameWindowCtx {
     glm::vec2 logicalSize{0,0};
     glm::vec2 resizedSize{0,0};
     SDL_Window* window{nullptr};
+    SDL_Renderer* renderer{nullptr};
     SDL_GLContext glContext{nullptr};
 };
 struct GameManagerCtx {

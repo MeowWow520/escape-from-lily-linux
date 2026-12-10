@@ -18,6 +18,7 @@
 
 struct TextPrama {
     int wrapWinth{0};
+    int rebuildImageInt{0};
     float fontSize{50.0f};
     float displayTime{-1.0f};
     bool isOutOfDisplay{false};
@@ -37,35 +38,19 @@ public:
     int Render() override;
     int Update() override;
     int Destroy() override;
+    int RebuildImage();
+    int ChangeText(std::string new_str);
     bool IsDisplayTimeInf();
     bool SwitchFontStype();
 
 private:
     TextPrama m_pTextPrama{};
-    int m_image{0};
-    glm::vec2 m_imageSize{0.0f};
-    bool m_imageDirty{true};
-
-    int RebuildImage();
-
 public:
-#define TEXT_SETGETTER(Name, Field)                       \
-    const decltype(TextPrama::Field)& Get##Name() const { \
-         return m_pTextPrama.Field; }                     \
-    void Set##Name(decltype(TextPrama::Field) value) {    \
-        m_pTextPrama.Field = std::move(value);            \
-        m_imageDirty = true;                              \
-    }
 
-    TEXT_SETGETTER(Text, text)
-    TEXT_SETGETTER(FontPath, fontPath)
-    TEXT_SETGETTER(FontSize, fontSize)
-    TEXT_SETGETTER(WrapWinth, wrapWinth)
-    TEXT_SETGETTER(TTF_Stype, ttfStype)
-#undef TEXT_SETGETTER
-
+    SETGETTER(Text, m_pTextPrama.text);
     SETGETTER(DisplayTime,    m_pTextPrama.displayTime);
     SETGETTER(IsOutOfDisplay, m_pTextPrama.isOutOfDisplay);
+    SETGETTER(RebuildImageInt, m_pTextPrama.rebuildImageInt);
 
 };
 #endif // TEXT_H

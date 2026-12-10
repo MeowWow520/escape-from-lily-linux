@@ -52,6 +52,7 @@ class Scene : public Object {
 public:
     Scene() = default;
     ~Scene() = default;
+    virtual int RenderSDL() { return 0; }
 
     int SetScenePrama(ScPrama prama, ScPramaValue value) {
         switch (prama) {

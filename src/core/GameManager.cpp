@@ -108,10 +108,16 @@ int GameManager::Render() {
         m_lastLoggedWindowSize = glm::ivec2(width, height);
     };
 
+    if (!SDL_SetRenderDrawColor(w.renderer, 255, 200, 221, 255) ||
+        !SDL_RenderClear(w.renderer) ||
+        (m_CurrrentScene && m_CurrrentScene->RenderSDL() != 0) ||
+        !SDL_FlushRenderer(w.renderer)) {
+        spdlog::error("SDL rendering failed: {}", SDL_GetError());
+        return -1;
+    }
     glViewport(0, 0, pixelWidth, pixelHeight);
-    glClearColor(1.0f, 200.0f / 255.0f, 221.0f / 255.0f, 1.0f);
     glClearStencil(0);
-    glClear(GL_COLOR_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+    glClear(GL_STENCIL_BUFFER_BIT);
 
     nvgBeginFrame(vg, width, height,
         static_cast<float>(pixelWidth) / width
@@ -134,10 +140,10 @@ int GameManager::Render() {
         return result;
     };
 
-    if (!SDL_GL_SwapWindow(w.window)) {
-        spdlog::error("SDL_GL_SwapWindow failed: {}", SDL_GetError());
+    if (!SDL_RenderPresent(w.renderer)) {
+        spdlog::error("SDL_RenderPresent failed: {}", SDL_GetError());
         return -1;
-    };
+    }
     return 0;
 };
 

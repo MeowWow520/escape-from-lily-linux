@@ -2,6 +2,7 @@
 // src/core/GameCtx.cpp
 // Created by MeowWow520 on 2026-11-27
 // ------------------------------------------------------------
+#include <SDL3/SDL_render.h>
 #define NANOVG_GL3_IMPLEMENTATION
 #define GL_GLEXT_PROTOTYPES
 
@@ -43,13 +44,21 @@ int GameCtx::Initialize() {
     }
     spdlog::debug("SDL window created flags = OPENGL | RESIZABLE | HIGH_PIXEL_DENSITY");
 
-    w.glContext = SDL_GL_CreateContext(w.window);
-    if (!w.glContext || !SDL_GL_MakeCurrent(w.window, w.glContext)) {
-        spdlog::error("OpenGL context failed: {}", SDL_GetError());
+    w.renderer = SDL_CreateRenderer(w.window, "opengl");
+    if (!w.renderer) {
+        spdlog::error("SDL_CreateRenderer failed: {}", SDL_GetError());
+        return -1;
+    }
+    spdlog::debug("SDL Renderer {} created", SDL_GetRendererName(w.renderer));
+
+    // The OpenGL renderer owns this context; NanoVG draws into the same frame.
+    w.glContext = SDL_GL_GetCurrentContext();
+    if (!w.glContext) {
+        spdlog::error("SDL renderer OpenGL context is unavailable: {}", SDL_GetError());
         Destroy();
         return -1;
     }
-    spdlog::debug("OpenGL 3.2 core context created and made current");
+    spdlog::debug("Using SDL renderer OpenGL context for NanoVG");
 
     m_GameContext.managerCtx.nvgContext =
         nvgCreateGL3(NVG_ANTIALIAS | NVG_STENCIL_STROKES);
@@ -77,10 +86,11 @@ int GameCtx::Destroy() {
         vg = nullptr;
         spdlog::debug("NanoVG context destroyed");
     }
-    if (w.glContext) {
-        SDL_GL_DestroyContext(w.glContext);
+    if (w.renderer) {
+        SDL_DestroyRenderer(w.renderer);
+        w.renderer = nullptr;
         w.glContext = nullptr;
-        spdlog::debug("OpenGL context destroyed");
+        spdlog::debug("SDL renderer and OpenGL context destroyed");
     }
     if (w.window) {
         SDL_DestroyWindow(w.window);

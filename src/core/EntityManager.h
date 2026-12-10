@@ -11,9 +11,10 @@
 
 #include <typeinfo>
 #include <spdlog/spdlog.h>
-#include "Entities/BaseEntity.h"
+#include <SDL3/SDL_stdinc.h>
 
 #include "Object.h"
+#include "Entities/BaseEntity.h"
 
 
 
@@ -54,6 +55,7 @@ public:
     int HandleLast();
     int HandleCurrent();
     int GenerateEntityID();
+    BaseEntity* FindID(Uint64 id);
     const std::vector<std::unique_ptr<BaseEntity>>& Entities() const {
         return m_entities;
     }

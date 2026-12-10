@@ -49,3 +49,11 @@ int EntityManager::GenerateEntityID() {
     static Uint64 entityIDCounter = 0;
     return ++entityIDCounter;
 };
+
+BaseEntity* EntityManager::FindID(Uint64 id) {
+    for (const auto& entity : m_entities) {
+        if (entity->GetEntityPrama_Game_entityID() == id) return entity.get();
+    }
+    spdlog::warn("No Entity with the id: {}", id);
+    return nullptr;
+};

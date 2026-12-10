@@ -1,6 +1,8 @@
 // ------------------------------------------------------------
 // src/core/Entities/Text.cpp
 // Created by MeowWow520 on 2026-11-29
+//
+// ChatGPT-6.2-Astra Medium assist RebuildImage()
 // ------------------------------------------------------------
 #include "Text.h"
 
@@ -28,12 +30,13 @@ int Text::RebuildImage() {
         return -1;
     }
     if (m_pTextPrama.text.empty()) {
-        if (m_image) {
-            nvgDeleteImage(vg, m_image);
-            m_image = 0;
+        if (GetRebuildImageInt()) {
+            nvgDeleteImage(vg, GetRebuildImageInt());
+            SetRebuildImageInt(0);
         }
-        m_imageSize = glm::vec2(0.0f);
-        m_imageDirty = false;
+        SetEntityPrama_Render_textureSize(glm::vec2(0.0f));
+
+        SetEntityPrama_Render_isTextureDirty(false);
         return 0;
     }
 
@@ -51,7 +54,10 @@ int Text::RebuildImage() {
     using Surface = std::unique_ptr<SDL_Surface, decltype(&SDL_DestroySurface)>;
     Surface surface(TTF_RenderText_Blended_Wrapped(font.get(),
         m_pTextPrama.text.c_str(), m_pTextPrama.text.size(),
-        SDL_Color{255, 255, 255, 255}, m_pTextPrama.wrapWinth), SDL_DestroySurface);
+        SDL_Color{255, 255, 255, 255},
+        m_pTextPrama.wrapWinth),
+        SDL_DestroySurface
+    );
     if (!surface) {
         spdlog::error("Text rasterization failed: {}", SDL_GetError());
         return -1;
@@ -77,12 +83,12 @@ int Text::RebuildImage() {
         spdlog::error("NanoVG text image creation failed");
         return -1;
     }
-    if (m_image) {
-        nvgDeleteImage(vg, m_image);
+    if (GetRebuildImageInt()) {
+        nvgDeleteImage(vg, GetRebuildImageInt());
     }
-    m_image = image;
-    m_imageSize = glm::vec2(rgba->w, rgba->h);
-    m_imageDirty = false;
+    SetRebuildImageInt(image);
+    SetEntityPrama_Render_textureSize(glm::vec2(rgba->w, rgba->h));
+    SetEntityPrama_Render_isTextureDirty(false);
     spdlog::debug("Text image rebuilt id = {} pixel_size = {} x {}",
         GetEntityPrama_Game_entityID(), rgba->w, rgba->h);
     return 0;
@@ -103,27 +109,32 @@ int Text::Update() {
 };
 
 int Text::Render() {
-    if (m_pTextPrama.isOutOfDisplay) {
+    if (m_pTextPrama.isOutOfDisplay)
         return 0;
-    }
-    if (m_imageDirty && RebuildImage() != 0) {
+    if (GetEntityPrama_Render_isTextureDirty() && RebuildImage() != 0)
         return -1;
-    }
-    if (!m_image) {
+    if (!GetRebuildImageInt())
         return 0;
-    }
+
 
     auto* vg = Context().managerCtx.nvgContext;
     const auto& entity = GetEntityPrama();
     const auto& color = entity.renders.SDLColor;
     const auto& position = entity.games.position;
     NVGpaint paint = nvgImagePattern(vg, position.x, position.y,
-        m_imageSize.x, m_imageSize.y, 0.0f, m_image, 1.0f);
-    paint.innerColor = paint.outerColor = nvgRGBA(color.r, color.g, color.b, color.a);
+        GetEntityPrama_Render_textureSize().x,
+        GetEntityPrama_Render_textureSize().y,
+        0.0f, GetRebuildImageInt(), 1.0f
+    );
+    paint.innerColor = paint.outerColor =
+        nvgRGBA(color.r, color.g, color.b, color.a);
 
     nvgSave(vg);
     nvgBeginPath(vg);
-    nvgRect(vg, position.x, position.y, m_imageSize.x, m_imageSize.y);
+    nvgRect(vg, position.x, position.y,
+        GetEntityPrama_Render_textureSize().x,
+        GetEntityPrama_Render_textureSize().y
+    );
     nvgFillPaint(vg, paint);
     nvgFill(vg);
     nvgRestore(vg);
@@ -131,16 +142,22 @@ int Text::Render() {
 };
 
 int Text::Destroy() {
-    if (m_image) {
-        nvgDeleteImage(Context().managerCtx.nvgContext, m_image);
-        m_image = 0;
+    if (GetRebuildImageInt()) {
+        nvgDeleteImage(Context().managerCtx.nvgContext, GetRebuildImageInt());
+        SetRebuildImageInt(0);
         spdlog::debug("Text image released id = {}", GetEntityPrama_Game_entityID());
     }
-    m_imageSize = glm::vec2(0.0f);
-    m_imageDirty = true;
+    SetEntityPrama_Render_textureSize(glm::vec2(0.0f));
+    SetEntityPrama_Render_isTextureDirty(true);
     return 0;
 };
 
 bool Text::IsDisplayTimeInf() {
     return m_pTextPrama.displayTime == -1.0f;
+};
+
+int Text::ChangeText(std::string new_str) {
+    SetText(new_str);
+    SetEntityPrama_Render_isTextureDirty(true);
+    return 0;
 };
