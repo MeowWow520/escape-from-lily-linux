@@ -47,7 +47,12 @@ private:
     TextPrama m_pTextPrama{};
 public:
 
-    SETGETTER(Text, m_pTextPrama.text);
+    const std::string& GetText() const { return m_pTextPrama.text; }
+    void SetText(std::string text) {
+        if (m_pTextPrama.text == text) return;
+        m_pTextPrama.text = std::move(text);
+        SetEntityPrama_Render_isTextureDirty(true);
+    }
     SETGETTER(DisplayTime,    m_pTextPrama.displayTime);
     SETGETTER(IsOutOfDisplay, m_pTextPrama.isOutOfDisplay);
     SETGETTER(RebuildImageInt, m_pTextPrama.rebuildImageInt);

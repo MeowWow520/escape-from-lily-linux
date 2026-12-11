@@ -35,9 +35,10 @@ public:
     int Destroy() override;
 
 private:
-    ImagePrama m_ImagePrama{};
+    std::string m_imageFilePath;
 
 public:
-    SETGETTER(ImageFilePath, m_ImagePrama.imageFilePath);
+    // Modified by ChatGPT
+    SETGETTER(ImageFilePath, m_imageFilePath);
 };
 #endif // IMAGE_H

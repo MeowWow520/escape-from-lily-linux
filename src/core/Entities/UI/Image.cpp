@@ -8,9 +8,10 @@
 
 
 
+// Modified by ChatGPT
 Image::Image(Prama imagePrama)
     : UI(imagePrama),
-      m_ImagePrama(std::move(imagePrama)) {}
+      m_imageFilePath(std::move(imagePrama.imageFilePath)) {}
 
 int Image::Initialize() {
     spdlog::debug("Initializing Image entity id = {}, entity Name = {}",
@@ -26,11 +27,15 @@ int Image::Initialize() {
         spdlog::error("IMG_LoadTexture() failed: {}", SDL_GetError());
         return -1;
     };
-    float x, y;
-    SDL_GetTextureSize(
+    float x = 0.0f;
+    float y = 0.0f;
+    if (!SDL_GetTextureSize(
         GetEntityPrama_Render_SDLTexture(),
         &x,&y
-    );
+    )) {
+        spdlog::error("SDL_GetTextureSize() failed: {}", SDL_GetError());
+        return -1;
+    }
     SetEntityPrama_Render_originalSize(glm::vec2{x,y});
     return 0;
 };

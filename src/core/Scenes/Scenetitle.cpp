@@ -10,20 +10,6 @@
 int Scenetitle::Initialize() {
     spdlog::debug("Initializing title scene");
     SetScenePrama(ScPrama::sceneName, "Scenetitle");
-    SetScenePrama(ScPrama::worldScale, glm::vec2(3,3));
-    SetScenePrama(ScPrama::worldSize, glm::vec2(3840,2560));
-    spdlog::info(
-        "{} worldScale be set as ({}, {})",
-        GetScenePrama().sceneName,
-        GetScenePrama().worldScale.x,
-        GetScenePrama().worldScale.y
-    );
-    spdlog::info(
-        "{} worldSize be set as ({}, {})",
-        GetScenePrama().sceneName,
-        GetScenePrama().worldSize.x,
-        GetScenePrama().worldSize.y
-    );
 
     m_EntityManager.AttachGameContext(Context());
 
@@ -37,7 +23,6 @@ int Scenetitle::Initialize() {
     m_Input.AttachGameContext(Context());
     if (m_Input.Initialize() != 0) {
         spdlog::error("Input initialization failed");
-        Destroy();
         return -1;
     } else spdlog::debug("Input initialized successfully");
 
@@ -54,7 +39,10 @@ int Scenetitle::Initialize() {
         200,200};
     button_begin_game_prama.entityPrama.renders.isVisible = true;
     button_begin_game_prama.roundedRectrad = glm::vec4{25.0};
-    m_EntityManager.Create<Button>(button_begin_game_prama);
+    if (!m_EntityManager.Create<Button>(button_begin_game_prama)) {
+        spdlog::error("Failed to create title button");
+        return -1;
+    }
 
 
     TextPrama text_author_prama{};
@@ -64,32 +52,52 @@ int Scenetitle::Initialize() {
     text_author_prama.entityPrama.renders.SDLColor = SDL_Color{0xff, 0x6b, 0xcb,0xff};
     text_author_prama.fontPath = "assets/fonts/Noto_Sans_SC/static/NotoSansSC-Bold.ttf";
     text_author_prama.entityPrama.games.position = glm::vec4{321, 321/2.5, 0, 0};
-    m_EntityManager.Create<Text>(text_author_prama);
+    if (!m_EntityManager.Create<Text>(text_author_prama)) {
+        spdlog::error("Failed to create title text");
+        return -1;
+    }
 
 
     ImagePrama image_test{};
     image_test.imageFilePath = "assets/handers.jpg";
     image_test.entityPrama.games.position = glm::vec4{0,0,0,0};
-    m_EntityManager.Create<Image>(image_test);
+    if (!m_EntityManager.Create<Image>(image_test)) {
+        spdlog::error("Failed to create title image");
+        return -1;
+    }
 
 
     return 0;
 };
 
 int Scenetitle::HandleEvents() {
-    m_Input.HandleGameControllerEvent();
-    m_Input.HandleKeyBoardEvent();
-    m_Input.HandleMouseEvent();
+    if (m_Input.HandleGameControllerEvent() != 0 ||
+        m_Input.HandleKeyBoardEvent()       != 0 ||
+        m_Input.HandleMouseEvent()          != 0   ) {
+        spdlog::error("Title scene input handling failed");
+        return -1;
+    }
     for (const auto& entity : m_EntityManager.Entities()) {
-        entity->HandleEvents();
+        if (entity->HandleEvents() != 0) {
+            spdlog::error("Entity event handling failed, id={}",
+                          entity->GetEntityPrama_Game_entityID());
+            return -1;
+        }
     }
     return 0;
 };
 
 int Scenetitle::Update() {
-    m_EntityManager.Update();
+    if (m_EntityManager.Update() != 0) {
+        spdlog::error("Title scene entity manager update failed");
+        return -1;
+    }
     for (const auto& entity : m_EntityManager.Entities()) {
-        entity->Update();
+        if (entity->Update() != 0) {
+            spdlog::error("Entity update failed, id = {}",
+                          entity->GetEntityPrama_Game_entityID());
+            return -1;
+        }
     }
     // test
     for (const auto& entity : m_EntityManager.Entities()) {

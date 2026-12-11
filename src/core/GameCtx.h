@@ -23,11 +23,14 @@
 
 
 struct GameWindowCtx {
+    // main window is running
     bool isRunning{false};
     float FPS{60.0f};
+    // window title
     const char* title{"thereisnotitle"};
     float deltatime{0};
     Uint64 lastFrameTime{0};
+    // origial window size
     glm::vec2 logicalSize{0,0};
     glm::vec2 resizedSize{0,0};
     SDL_Window* window{nullptr};

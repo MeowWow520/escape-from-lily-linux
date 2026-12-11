@@ -39,16 +39,20 @@ struct UIPrama {
 
 class UI : public BaseEntity {
 private:
-    UIPrama m_pUIPrama{};
+    UIType m_type{UIType::Default};
+    bool m_ableReactive{false};
+    int m_layer{0};
+    glm::vec4 m_paddingOut{0.0f};
 
 public:
     using Prama = UIPrama;
     explicit UI(Prama uiPrama = {});
     ~UI() override = default;
 
-    SETGETTER(UIType, m_pUIPrama.type);
-    SETGETTER(AbleReactive, m_pUIPrama.ableReactive);
-    SETGETTER(Layer, m_pUIPrama.layer);
-    SETGETTER(PaddingOut, m_pUIPrama.paddingOut);
+    // Modified by ChatGPT
+    SETGETTER(UIType, m_type);
+    SETGETTER(AbleReactive, m_ableReactive);
+    SETGETTER(Layer, m_layer);
+    SETGETTER(PaddingOut, m_paddingOut);
 };
 #endif // UI_H

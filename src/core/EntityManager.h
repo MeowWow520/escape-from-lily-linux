@@ -28,14 +28,14 @@ public:
         spdlog::debug("Creating entity type {}", typeid(T).name());
         auto entity = std::make_unique<T>(std::move(prama));
         entity->AttachGameContext(Context());
+        const auto entityID = GenerateEntityID();
+        entity->SetEntityPrama_Game_entityID(entityID);
 
         if (entity->Initialize() != 0) {
             spdlog::error("Entity initialization failed for type {}", typeid(T).name());
             entity->Destroy();
             return nullptr;
         }
-        const auto entityID = GenerateEntityID();
-        entity->SetEntityPrama_Game_entityID(entityID);
         const auto& entityConfig = entity->GetEntityPrama();
         const auto& position = entityConfig.games.position;
         const auto& size = entityConfig.renders.originalSize;

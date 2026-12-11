@@ -58,9 +58,10 @@ int GameManager::Running() {
     while (Context().windowCtx.isRunning) {
         m_GameCtx.BeginFrame();
         LoopDance();
-        HandleEvents();
-        if (Update() != 0 || Render() != 0) {
-            spdlog::error("Game loop Update or Render failed");
+        if (HandleEvents() != 0 ||
+            Update()       != 0 ||
+            Render()       != 0   ) {
+            spdlog::error("Game loop event handling, update or render failed");
             Destroy();
             return -1;
         }

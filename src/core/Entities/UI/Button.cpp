@@ -10,20 +10,32 @@
 
 
 
+// Modified by ChatGPT
 Button::Button(Prama buttonPrama)
     : UI(buttonPrama),
-      m_ButtonPrama(std::move(buttonPrama)) {}
+      m_isHovered(buttonPrama.isHovered),
+      m_isPressed(buttonPrama.isPressed),
+      m_buttonSize(buttonPrama.buttonsize),
+      m_textPadding(buttonPrama.textPadding),
+      m_roundedRectRad(buttonPrama.roundedRectrad),
+      m_backgrdColor(buttonPrama.backgrdColor),
+      m_onHoverColor(buttonPrama.onHoverColor),
+      m_pressedColor(buttonPrama.pressedColor),
+      m_text(std::move(buttonPrama.textPrama.text)),
+      m_textStyle(buttonPrama.textPrama.ttfStype) {}
 
 
+// Modified by ChatGPT
 int Button::Initialize() {
     spdlog::debug("Initializing Button entity id = {} text = '{}' style = {}",
         GetEntityPrama_Game_entityID(),
-        GetButtonPrama().textPrama.text,
-        GetButtonPrama().textPrama.ttfStype
+        m_text,
+        m_textStyle
     );
     return 0;
 };
 
+// Modified by ChatGPT
 int Button::HandleEvents() {
     const auto& event = Context().managerCtx.event;
 
@@ -31,7 +43,7 @@ int Button::HandleEvents() {
         case SDL_EVENT_MOUSE_BUTTON_DOWN: {
             if (event.button.button != SDL_BUTTON_LEFT)
                 break;
-            const bool contains = IsContains({
+            const bool contains = ContainsWindowPoint({
                 event.button.x,
                 event.button.y
             });
@@ -68,7 +80,7 @@ int Button::Update() {
         &mousePosition.x,
         &mousePosition.y
     );
-    SetIsHovered(IsContains(mousePosition));
+    SetIsHovered(ContainsWindowPoint(mousePosition));
     return 0;
 };
 
@@ -112,6 +124,25 @@ glm::vec2 Button::GetButtonCenter() {
         GetEntityPrama_Game_position().y + (GetButtonSize().y / 2)
     };
 };
+
+bool Button::ContainsWindowPoint(const glm::vec2& point) {
+    const auto& window = Context().windowCtx;
+    int width = 0;
+    int height = 0;
+    if (!SDL_GetWindowSize(window.window, &width, &height) ||
+        width <= 0 || height <= 0 ||
+        window.logicalSize.x <= 0.0f || window.logicalSize.y <= 0.0f) {
+        return false;
+    }
+
+    const float scale = std::min(width / window.logicalSize.x,
+                                 height / window.logicalSize.y);
+    const glm::ivec2 offset{
+        (width - window.logicalSize.x * scale) * 0.5f,
+        (height - window.logicalSize.y * scale) * 0.5f
+    };
+    return IsContains((point - glm::vec2(offset)) / scale);
+}
 
 bool Button::IsContains(const glm::vec2& point) {
     const auto pos = GetEntityPrama_Game_position();

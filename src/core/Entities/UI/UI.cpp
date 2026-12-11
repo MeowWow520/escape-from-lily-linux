@@ -6,6 +6,10 @@
 
 
 
+// Modified by ChatGPT
 UI::UI(Prama uiPrama)
     : BaseEntity(std::move(uiPrama.entityPrama)),
-      m_pUIPrama(std::move(uiPrama)) {}
+      m_type(uiPrama.type),
+      m_ableReactive(uiPrama.ableReactive),
+      m_layer(uiPrama.layer),
+      m_paddingOut(uiPrama.paddingOut) {}

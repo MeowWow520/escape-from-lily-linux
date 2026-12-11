@@ -157,7 +157,6 @@ bool Text::IsDisplayTimeInf() {
 };
 
 int Text::ChangeText(std::string new_str) {
-    SetText(new_str);
-    SetEntityPrama_Render_isTextureDirty(true);
+    SetText(std::move(new_str));
     return 0;
 };

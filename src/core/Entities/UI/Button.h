@@ -51,16 +51,26 @@ public:
     int Destroy() override;
 
 private:
-    ButtonPrama m_ButtonPrama{};
+    bool ContainsWindowPoint(const glm::vec2& point);
+    bool m_isHovered{false};
+    bool m_isPressed{false};
+    glm::vec2 m_buttonSize{0.0f};
+    glm::vec4 m_textPadding{0.0f};
+    glm::vec4 m_roundedRectRad{0.0f};
+    SDL_Color m_backgrdColor{0, 0, 0, 0};
+    SDL_Color m_onHoverColor{0, 0, 0, 0};
+    SDL_Color m_pressedColor{0, 0, 0, 0};
+    std::string m_text;
+    TTF_FontStyleFlags m_textStyle{TTF_STYLE_NORMAL};
 
 public:
-    SETGETTER(IsHovered, m_ButtonPrama.isHovered);
-    SETGETTER(IsPressed, m_ButtonPrama.isPressed);
-    SETGETTER(ButtonPrama, m_ButtonPrama);
-    SETGETTER(ButtonSize, m_ButtonPrama.buttonsize);
-    SETGETTER(BackgrdColor, m_ButtonPrama.backgrdColor);
-    SETGETTER(OnHoverColor, m_ButtonPrama.onHoverColor);
-    SETGETTER(PressedColor, m_ButtonPrama.pressedColor);
-    SETGETTER(RoundedRectRad, m_ButtonPrama.roundedRectrad);
+    // Modified by ChatGPT
+    SETGETTER(IsHovered, m_isHovered);
+    SETGETTER(IsPressed, m_isPressed);
+    SETGETTER(ButtonSize, m_buttonSize);
+    SETGETTER(BackgrdColor, m_backgrdColor);
+    SETGETTER(OnHoverColor, m_onHoverColor);
+    SETGETTER(PressedColor, m_pressedColor);
+    SETGETTER(RoundedRectRad, m_roundedRectRad);
 };
 #endif // BUTTON_H

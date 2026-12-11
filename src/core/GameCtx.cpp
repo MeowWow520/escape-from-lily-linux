@@ -19,7 +19,7 @@ int GameCtx::Initialize() {
     w.FPS = 60.0f;
     spdlog::info("FPS be set as 60.0f");
     w.isRunning = false;
-    w.logicalSize = glm::vec2(800, 600);
+    w.logicalSize = glm::vec2(1280, 720);
     w.title = "Escape from Lily";
     spdlog::debug("Preparing window title = '{}' logical_size = {} x {} fps = {}",
         w.title, w.logicalSize.x, w.logicalSize.y, w.FPS);
@@ -33,7 +33,7 @@ int GameCtx::Initialize() {
         return -1;
     }
 
-    w.window = SDL_CreateWindow(w.title, 800, 600,
+    w.window = SDL_CreateWindow(w.title, w.logicalSize.x, w.logicalSize.y,
         SDL_WINDOW_OPENGL |
         SDL_WINDOW_RESIZABLE |
         SDL_WINDOW_HIGH_PIXEL_DENSITY
