@@ -38,7 +38,6 @@ private:
     std::string m_imageFilePath;
 
 public:
-    // Modified by ChatGPT
     SETGETTER(ImageFilePath, m_imageFilePath);
 };
 #endif // IMAGE_H

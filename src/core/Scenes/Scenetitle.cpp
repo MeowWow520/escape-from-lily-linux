@@ -33,6 +33,11 @@ int Scenetitle::Initialize() {
     button_begin_game_prama.backgrdColor = SDL_Color{0x60,0xa5,0xfa,0xff};
     button_begin_game_prama.onHoverColor = SDL_Color{0x25,0x63,0xeb,0xff};
     button_begin_game_prama.pressedColor = SDL_Color{0xff,0x6b,0xcb,0xff};
+    // Modified by ChatGPT
+    button_begin_game_prama.textPrama.text = "Begin Game";
+    button_begin_game_prama.textPrama.fontSize = 24.0f;
+    button_begin_game_prama.textPrama.fontPath =
+        "assets/fonts/Noto_Sans_SC/static/NotoSansSC-Bold.ttf";
     button_begin_game_prama.entityPrama.games.position = glm::vec4{
         (Context().windowCtx.logicalSize.x/2) - 250,
         (Context().windowCtx.logicalSize.y/2) - 25,

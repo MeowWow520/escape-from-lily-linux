@@ -6,7 +6,6 @@
 
 
 
-// Modified by ChatGPT
 UI::UI(Prama uiPrama)
     : BaseEntity(std::move(uiPrama.entityPrama)),
       m_type(uiPrama.type),

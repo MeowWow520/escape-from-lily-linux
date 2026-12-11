@@ -49,7 +49,6 @@ public:
     explicit UI(Prama uiPrama = {});
     ~UI() override = default;
 
-    // Modified by ChatGPT
     SETGETTER(UIType, m_type);
     SETGETTER(AbleReactive, m_ableReactive);
     SETGETTER(Layer, m_layer);

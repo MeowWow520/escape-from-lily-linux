@@ -1,8 +1,12 @@
 ## escape-from-lily-linux
 
-
 The linux ver. for `escape-from-lily`, created in 2026/11/25 22:45
 
+### docs
+
+sometimes i use english to modify this repo, but sometimes chinese are more comfortable for me. so will soon updata muti-langauage translated by ai-agent. for now, mixed with diff lanagauage x_x
+
+渲染职责与特效分工见 [渲染规范](docs/rendering.md)。
 
 ### 3rd
 - [gabime/spdlog](https://github.com/gabime/spdlog)

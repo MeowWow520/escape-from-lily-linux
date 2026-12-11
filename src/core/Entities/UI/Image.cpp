@@ -8,7 +8,6 @@
 
 
 
-// Modified by ChatGPT
 Image::Image(Prama imagePrama)
     : UI(imagePrama),
       m_imageFilePath(std::move(imagePrama.imageFilePath)) {}

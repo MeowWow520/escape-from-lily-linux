@@ -27,9 +27,30 @@ struct ButtonPrama : public UIPrama {
     SDL_Color onHoverColor{SDL_Color{0X00,0X00,0X00,0X00}};
     SDL_Color pressedColor{SDL_Color{0X00,0X00,0X00,0X00}};
     TextPrama textPrama{};
+    // Modified by ChatGPT
     ButtonPrama() {
         type = UIType::Button;
+        textPrama.text.clear();
+        textPrama.entityPrama.renders.SDLColor = SDL_Color{255, 255, 255, 255};
     }
+};
+
+// Modified by ChatGPT
+struct ButtonState {
+    bool isHovered{false};
+    bool isPressed{false};
+    glm::vec2 size{0.0f};
+    glm::vec4 textPadding{0.0f};
+    glm::vec4 roundedRectRad{0.0f};
+    SDL_Color backgrdColor{0, 0, 0, 0};
+    SDL_Color onHoverColor{0, 0, 0, 0};
+    SDL_Color pressedColor{0, 0, 0, 0};
+    SDL_Color textColor{255, 255, 255, 255};
+    std::string text;
+    std::string fontPath;
+    float fontSize{50.0f};
+    TTF_FontStyleFlags textStyle{TTF_STYLE_NORMAL};
+    int fontId{-1};
 };
 
 class Button : public UI {
@@ -39,6 +60,9 @@ public:
     ~Button() override = default;
 
     int DrawButton();
+    int DrawButtonText();
+    const std::string& GetText() const;
+    void SetText(std::string text);
     bool IsContains(const glm::vec2& point);
     bool IsClicked();
     glm::vec2 GetButtonCenter();
@@ -52,25 +76,16 @@ public:
 
 private:
     bool ContainsWindowPoint(const glm::vec2& point);
-    bool m_isHovered{false};
-    bool m_isPressed{false};
-    glm::vec2 m_buttonSize{0.0f};
-    glm::vec4 m_textPadding{0.0f};
-    glm::vec4 m_roundedRectRad{0.0f};
-    SDL_Color m_backgrdColor{0, 0, 0, 0};
-    SDL_Color m_onHoverColor{0, 0, 0, 0};
-    SDL_Color m_pressedColor{0, 0, 0, 0};
-    std::string m_text;
-    TTF_FontStyleFlags m_textStyle{TTF_STYLE_NORMAL};
+    ButtonState m_state{};
 
 public:
     // Modified by ChatGPT
-    SETGETTER(IsHovered, m_isHovered);
-    SETGETTER(IsPressed, m_isPressed);
-    SETGETTER(ButtonSize, m_buttonSize);
-    SETGETTER(BackgrdColor, m_backgrdColor);
-    SETGETTER(OnHoverColor, m_onHoverColor);
-    SETGETTER(PressedColor, m_pressedColor);
-    SETGETTER(RoundedRectRad, m_roundedRectRad);
+    SETGETTER(IsHovered, m_state.isHovered);
+    SETGETTER(IsPressed, m_state.isPressed);
+    SETGETTER(ButtonSize, m_state.size);
+    SETGETTER(BackgrdColor, m_state.backgrdColor);
+    SETGETTER(OnHoverColor, m_state.onHoverColor);
+    SETGETTER(PressedColor, m_state.pressedColor);
+    SETGETTER(RoundedRectRad, m_state.roundedRectRad);
 };
 #endif // BUTTON_H
