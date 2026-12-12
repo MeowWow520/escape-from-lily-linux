@@ -22,3 +22,14 @@ sometimes i use english to modify this repo, but sometimes chinese are more comf
 
 ### LICENSE
 ALL TNE CODE ARE UNDER GNU GENERAL PUBLIC LICENSE Version 3 (GPL-3)
+
+
+While **reshaping** our daily existence, this technology functions as a double-edged sword, simultaneously **magnifying** our brilliance and exposing our vulnerabilities.
+
+At the individual level, .... sharpens people's judgement and enables them to assess information more independently. This allows them to make well-informed **choices** rather than blindly following popular opinion and relying excessively on others.
+
+**From** a societal perspective, .... can **act** as a catalyst for mutual trust and collective cooperation. This works by increasing transparency and accountability. **When** people knows that **their** actions are visible and **their** reputation are at stake, they are more likely to keep promises and act **in** a good faith.
+
+**From** a **broader** nation perspective, .... **serves** as **an** engine for innovation and technological advancement. When individuals are encouraged to think independently and transform knowledge into **practical** sulotions, the country are becomes less dependent on external technologies and more capable **of** creating new source of growth.
+
+To sum up, .... can **have a** great influence for us. If we **spare** no **effort** to ...., the future of .... will both hopeful and **aggressive**.
